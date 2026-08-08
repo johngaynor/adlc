@@ -80,8 +80,8 @@ the downstream breakdown stage.
   engineering lives on the project's issues; phasing becomes milestones at the
   breakdown stage.
 - **Never** create issues, milestones, or initiatives here — issues are the
-  lifecycle's job, milestones the breakdown stage's, and initiative creation
-  is app-only (`/adlc:initiative` drafts it).
+  lifecycle's job, milestones the breakdown stage's, and initiatives
+  `/adlc:initiative`'s.
 - **Ask First** before widening scope beyond the chunk the user described.
 
 ## Done when

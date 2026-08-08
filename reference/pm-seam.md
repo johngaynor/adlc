@@ -1,7 +1,7 @@
 # The PM Seam
 
 Every ADLC lifecycle skill (`brainstorm`, `spec`, `plan`, `execute`, `pr`) and
-planning-layer skill (`project`, `add-milestone`)
+planning-layer skill (`initiative`, `project`, `add-milestone`)
 talks to the project-management system through this seam and nothing else — no skill
 calls the PM ad hoc. The seam has exactly one implementation — **Linear**
 (`"provider": "linear"`), connected per repo at `/adlc:init` and recorded as
@@ -33,9 +33,9 @@ skill redefines them inline:
 
 - **Initiative** — an outcome-phrased strategic goal served by several
   projects. Contains projects only, never issues. Its content is why + success
-  criteria + health updates — no solution design. Creation is app-only
-  (`/adlc:initiative` drafts the content); the seam can read initiatives and
-  attach projects to them, but never create one.
+  criteria + health updates — no solution design. `/adlc:initiative` owns this
+  level; the seam can create, read, and update initiatives (`saveInitiative`)
+  and attach projects to them.
 - **Project** — one shippable chunk of work with a clear outcome and an end.
   Contains issues, documents, and milestones, and is designed to complete —
   progress graphs and predicted completion assume it. The **PRD** lives here:
@@ -58,7 +58,7 @@ The decision test, applied top-down:
 
 ## Operations
 
-Sixteen operations make up the seam — nine at the issue tier, then seven at the
+Seventeen operations make up the seam — nine at the issue tier, then eight at the
 planning tier (projects, milestones, and initiatives). Each is documented below with its
 signature and semantics; the concrete Linear MCP actions are tabulated under
 [Provider Mapping](#provider-mapping).
@@ -184,22 +184,28 @@ Lists the project's milestones in checkpoint order — the pre-flight for
 `createMilestone` (same-name dedupe, and showing where a new checkpoint would
 land) and the lookup for anything that files issues into milestones.
 
-### `listInitiatives() → initiativeRef[]`
+### `saveInitiative(initiativeRef?, name, description, summary?, targetDate?, status?) → initiativeRef`
 
-Lists the workspace's initiatives, for a dialogue's "which initiative does this
-serve?" question. Best-effort by necessity: the Linear MCP server has no
-initiative-listing action, so the mapping harvests names indirectly (see
-[Provider Mapping](#provider-mapping)) — a brand-new initiative with no attached
-projects is invisible to it, and the user supplies the name in that case.
+Create-or-retrofit, mirroring `saveProject` one level up the
+[Hierarchy](#hierarchy). With no `initiativeRef`: creates the initiative with
+the given name and the full-context description, plus the optional card
+fields — `summary` (the short description shown on the initiative card, max
+255 chars), `targetDate`, and `status` (one of `Proposed` / `Planned` /
+`Active` / `Completed` / `Canceled`). With an `initiativeRef`: updates that
+initiative's fields in place. Callers pre-flight with `listInitiatives` so a
+same-name hit becomes a question, not a duplicate. Returns the
+`initiativeRef` for the caller to hold in session context.
 
-### `readInitiative(initiativeRef) → { name, description }`
+### `listInitiatives() → [{ initiativeRef, name, summary, status, targetDate }]`
+
+Lists the workspace's initiatives — for a dialogue's "which initiative does
+this serve?" question, and the same-name pre-flight before `saveInitiative`
+creates one.
+
+### `readInitiative(initiativeRef) → { name, summary, description, status, targetDate }`
 
 Reads one initiative's content — its outcome statement and success criteria —
-as context for downstream dialogue. Best-effort by necessity: the Linear MCP
-server has no initiative-read action, so the content comes from the user or a
-local draft (see [Provider Mapping](#provider-mapping)). There is deliberately
-no `createInitiative`: initiative creation is app-only (see
-[Hierarchy](#hierarchy)).
+as context for downstream dialogue.
 
 ## Card Data Model
 
@@ -480,5 +486,6 @@ Config shape (all values verified live at init):
 | `attachProjectDoc` | create project document |
 | `createMilestone` | create milestone — **never pass the update `id` parameter**: it accepts a milestone *name*, so an accidental pass turns create into a silent update of an existing milestone |
 | `listMilestones` | list project milestones |
-| `listInitiatives` | no MCP action exists — best-effort: harvest initiative names from `list_projects`' initiative fields (covers initiatives with ≥1 attached project), merge `.ai/product/initiatives/` drafts, else ask the user |
-| `readInitiative` | no MCP action exists — content comes from the user or the `.ai/product/initiatives/` draft |
+| `saveInitiative` | create initiative, or update initiative fields/description — **never pass the update `id` parameter on create**: it accepts an initiative *name*, so an accidental pass turns create into a silent update |
+| `listInitiatives` | list initiatives |
+| `readInitiative` | get initiative |

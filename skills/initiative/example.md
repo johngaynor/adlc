@@ -1,7 +1,7 @@
 ---
 status: Planned
-target-date: 2027-01-01
-short-description: Athletes can currently only see their data through fixed dashboards and screens. A natural language interface gives athletes a more personalized, conversational way to explore their data, enabling curiosity and driving usage.
+targetDate: 2027-01-01
+summary: Athletes can currently only see their data through fixed dashboards and screens. A natural language interface gives athletes a more personalized, conversational way to explore their data, enabling curiosity and driving usage.
 documents:
   - https://www.notion.so/physiq/athlete-data-questions-strategy
 ---

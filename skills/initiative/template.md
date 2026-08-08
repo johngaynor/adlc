@@ -11,9 +11,9 @@ worked example lives at [`example.md`](example.md).
 
 ````markdown
 ---
-status: <Planned | Active | Completed>
-target-date: <YYYY-MM-DD>
-short-description: <1–2 sentences — the current state, and a brief justification for change>
+status: <Proposed | Planned | Active | Completed | Canceled>
+targetDate: <YYYY-MM-DD>
+summary: <1–2 sentences, max 255 chars — the current state, and a brief justification for change>
 documents:
   - <URL to other relevant context — e.g. the full business strategy doc>
 ---
@@ -35,18 +35,19 @@ documents:
 
 ## Linear mapping
 
-The frontmatter holds the app-side attributes — fields set in Linear's UI,
-**never pasted** into the description. Everything below the frontmatter maps
-1:1 onto the initiative itself:
+The frontmatter keys use Linear's own field names (the MCP `save_initiative`
+action, per `reference/pm-seam.md` § Provider Mapping), so a filled copy maps
+onto the real initiative with no translation. Frontmatter values are initiative
+fields — **never pasted** into the description:
 
-| Template part | Linear attribute | How it's set |
+| Template part | Linear field | Notes |
 |---|---|---|
-| `status` | Status | app-side field |
-| `target-date` | Target Date | app-side field |
-| `short-description` | Short Description | app-side field |
-| `documents` | Documents | linked/attached in the app |
-| `# <Name>` H1 | Name | typed as the initiative's name |
-| Everything below the H1 | Description | pasted verbatim — Linear renders it natively |
+| `status` | `status` | one of `Proposed`, `Planned`, `Active`, `Completed`, `Canceled` |
+| `targetDate` | `targetDate` | ISO date |
+| `summary` | `summary` | the initiative card's short description; max 255 chars |
+| `documents` | — | not an initiative field: each entry is a Linear document attached to the initiative (or an external link) |
+| `# <Name>` H1 | `name` | the initiative's name |
+| Everything below the H1 | `description` | markdown — Linear renders it natively |
 
 ## Rules
 
