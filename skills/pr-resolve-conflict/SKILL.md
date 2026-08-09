@@ -1,5 +1,5 @@
 ---
-name: resolve-conflict
+name: pr-resolve-conflict
 description: Use when a PR has merge conflicts with the default branch — GitHub shows "this branch has conflicts", `gh pr view` reports `mergeable: CONFLICTING`, or the pr skill's post-merge poller finds a conflicted task PR. Merges the default branch into the PR branch in an isolated worktree, resolves only trivially-resolvable conflicts, re-validates, and pushes — escalating anything non-trivial instead of guessing.
 ---
 
@@ -28,7 +28,7 @@ The procedure is identical in both modes; only the escalation path differs.
 - **Background mode** — invoked by the post-merge poller `/adlc:pr` spawns
   (see [`skills/pr/SKILL.md`](../pr/SKILL.md) step 9). Fully unattended: trivial
   conflicts only. Anything non-trivial → abort, report, touch nothing.
-- **Standalone mode** — invoked directly (`/adlc:resolve-conflict`), a user
+- **Standalone mode** — invoked directly (`/adlc:pr-resolve-conflict`), a user
   present. Runs the same trivial-first procedure; when a non-trivial hunk stops
   it, it may then present the conflicted hunks and both sides' intent and work
   through them **with** the user (Ask First per hunk) instead of stopping at a

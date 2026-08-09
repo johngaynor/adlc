@@ -10,7 +10,7 @@ that are right get implemented, committed, and pushed with a reply pointing at
 the fix; changes that aren't get a reply arguing the merits. This is a
 **utility skill, not a lifecycle stage** (see
 [`METHODOLOGY.md`](../../METHODOLOGY.md)) — the same posture as
-`/adlc:resolve-conflict`: it can run at any time, writes no card sections,
+`/adlc:pr-resolve-conflict`: it can run at any time, writes no card sections,
 labels, or statuses, and does not invoke `/adlc:next`. It touches git and `gh`
 only, and runs fully autonomously in both modes — no approval gate on triage,
 code changes, pushes, or replies; the replies themselves are the review
