@@ -1,9 +1,9 @@
 ---
-name: breakdown-projects
+name: breakdown-initiative
 description: Use when an initiative needs its contributing projects enumerated — "break the initiative into projects", "enumerate the chunks", "what projects serve this goal". Runs a dialogue proposing the shippable chunks, then creates them as initiative-attached shell projects — card metadata only — whose PRDs come later via /adlc:project.
 ---
 
-# Breakdown projects
+# Breakdown initiative
 
 Decompose an initiative's goal into its contributing **projects** — the chunk
 enumeration `/adlc:initiative` deliberately excludes. Each chunk becomes a

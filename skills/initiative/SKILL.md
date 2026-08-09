@@ -11,7 +11,7 @@ a standalone utility skill, not a lifecycle stage: it runs the defining
 dialogue, then creates the initiative via `saveInitiative` per
 [`reference/pm-seam.md`](../../reference/pm-seam.md). Once it exists, the
 closing hand-off can attach existing projects or invoke
-`/adlc:breakdown-projects` to enumerate new ones; PRD depth stays downstream
+`/adlc:breakdown-initiative` to enumerate new ones; PRD depth stays downstream
 with `/adlc:project`.
 
 ## Arguments
@@ -76,7 +76,7 @@ with `/adlc:project`.
      `reference/pm-seam.md`, referencing the initiative created in step 5.
      Verify and report each attach result; a failed attach is reported with
      the corrective step, never silently dropped.
-   - **Breakdown into new projects** — invoke `/adlc:breakdown-projects`,
+   - **Breakdown into new projects** — invoke `/adlc:breakdown-initiative`,
      threading the initiative's name. Its own no-PM fallback covers the
      draft-only path, so this option is available in both modes.
    - **Stop here** — end cleanly; the initiative stands alone with no
@@ -87,7 +87,7 @@ with `/adlc:project`.
 - **Never** create or update the initiative before the user has approved the
   draft — the approval gate in step 4 happens first, always.
 - **Never** enumerate the project breakdown or design solutions — the dialogue
-  ends at the goal level; enumeration is `/adlc:breakdown-projects`' job.
+  ends at the goal level; enumeration is `/adlc:breakdown-initiative`'s job.
 - **Ask First** before widening scope beyond the goal the user described.
 
 ## Done when
@@ -96,4 +96,4 @@ The initiative exists in the configured PM with the templated Name,
 Description, and card fields (or, with no PM, as
 `.ai/product/initiatives/<kebab-slug>.md`), the user has its URL or path, and
 the hand-off prompt has resolved: existing projects attached (each result
-reported), `/adlc:breakdown-projects` invoked, or Stop here chosen.
+reported), `/adlc:breakdown-initiative` invoked, or Stop here chosen.
