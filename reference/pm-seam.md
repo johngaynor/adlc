@@ -144,13 +144,19 @@ context. Code stages (`execute`, `pr`) parse the current git branch
 (`<initials>/<issue-identifier>-<slug>`), extract the issue identifier, and look up the
 issue. See [Task Identity Resolution](#task-identity-resolution).
 
-### `saveProject(projectRef?, name, prdMarkdown, initiative?) → projectRef`
+### `saveProject(projectRef?, name, prdMarkdown, initiative?, summary?, targetDate?, state?, links?) → projectRef`
 
 Create-or-retrofit, mirroring `createTask` one level up the
 [Hierarchy](#hierarchy). With no `projectRef`: creates a project on the
 configured team with the given name and the PRD as its description, attached to
-`initiative` when one is given. With a `projectRef`: replaces that project's
-description with the approved PRD and attaches the initiative if given. The PRD
+`initiative` when one is given, plus the optional card fields — `summary` (the
+project card's short summary, max 255 chars), `targetDate`, `state` (a project
+status — `Backlog` / `Planned` / `In Progress` / `Paused` / `Completed` /
+`Canceled` by default; a workspace's renamed state maps by position), and
+`links` (external link attachments, each `{url, title}`). With a `projectRef`:
+replaces that project's
+description with the approved PRD, updates any card fields given, and attaches
+the initiative if given. The PRD
 always lives in the description — never only in a document. Returns the
 `projectRef` (project URL or identifier) for the caller to hold in session
 context; like `taskRef`, it is never persisted to a shared pointer file.
@@ -481,7 +487,7 @@ Config shape (all values verified live at init):
 | `closeTask` | set state `Done` |
 | `findTasks` | search issues |
 | `resolveCurrentTask` | parse branch → look up issue by identifier |
-| `saveProject` | create project (team from config), or update project description; initiative attach via the project's initiative fields |
+| `saveProject` | create project (team from config), or update project fields/description; initiative attach via the project's initiative fields — **never pass the update `id` parameter on create**: it accepts a project *name*, so an accidental pass turns create into a silent update |
 | `readProject` | get project |
 | `attachProjectDoc` | create project document |
 | `createMilestone` | create milestone — **never pass the update `id` parameter**: it accepts a milestone *name*, so an accidental pass turns create into a silent update of an existing milestone |
