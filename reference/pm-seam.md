@@ -448,11 +448,12 @@ best-effort check: it warns and asks for confirmation if any box is unchecked,
 rather than refusing outright — see `skills/pr/SKILL.md`.
 
 Every stage below except `pr` also requires a configured provider — the `pm` block
-check from the intro — and refuses with the standard message when it is absent.
+check from the intro — and refuses with the standard message when it is absent
+(for `brainstorm`, the requirement applies to its issue path — see its row).
 
 | Stage | Requires (must already exist) |
 |---|---|
-| `brainstorm` | Nothing beyond a configured provider — this is the foundation stage; it creates the issue. |
+| `brainstorm` | Nothing on the card — this is the foundation stage; it creates the issue, or the shell when classification lands above issue level. The configured-provider requirement applies to the issue path (`createTask`); above-issue shells fall back to template-shaped stubs under `.ai/product/`, matching the planning-layer skills. |
 | `spec` | The brainstorm artifact — a non-empty description with no `# Specification` heading yet. |
 | `plan` | `# Specification`. |
 | `execute` | `# Technical plan` and `# Progress`. |
