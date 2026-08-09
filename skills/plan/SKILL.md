@@ -36,15 +36,15 @@ checklist on the same issue — the third stage of the ADLC lifecycle
 4. **Write the plan.** Call `writeSection(taskRef, "Technical plan", md)` per
    `reference/pm-seam.md`, following the pinned `# Technical plan` skeleton in
    its § Artifact skeletons exactly — a short ordering rationale, then one
-   `## Phase <n>: <name>` heading per phase whose body says in plain language
-   what changes and ends with a `**Verify:**` line naming that phase's
-   mechanical check. Never invent or reshape the structure here. This upserts
+   `>>> ### Phase <n>: <name>` collapsible per phase whose body says in plain
+   language what changes and ends with a `**Verify:**` line naming that phase's
+   mechanical check, closed by `>>>`. Never invent or reshape the structure here. This upserts
    the `# Technical plan` block; re-running this stage overwrites it cleanly
    rather than duplicating it.
 5. **Write the progress checklist.** Call `writeSection(taskRef, "Progress",
    checklist)` per the pinned `# Progress` skeleton — one
    `- [ ] Phase <n>: <name>` line per phase, its text matching the
-   `## Phase <n>: <name>` heading exactly (minus the `##`) —
+   `### Phase <n>: <name>` heading exactly (minus the `###`) —
    `/adlc:execute` ticks these boxes by that same text.
 6. **Advance the status.** Call `setStatus(taskRef, "Todo")` per the seam's Status
    Mapping — this is the exact point the lifecycle marks the task ready to be

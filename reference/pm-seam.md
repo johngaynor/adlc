@@ -251,7 +251,9 @@ Description:
   >>> ### Test & coverage … >>>
   >>> ### Risks & unknowns … >>>         ← spec (blockers resolved before plan)
   ---
-  # Technical plan                       ← written by plan
+  # Technical plan                       ← plan: ordering rationale…
+  >>> ### Phase 1 … >>>                  ← …then one collapsible per phase
+  >>> ### Phase 2 … >>>
   ---
   # Progress                             ← written by plan (checklist), ticked by execute
   ---
@@ -280,7 +282,7 @@ No skill invents an artifact outside this list.
 
 `# Progress` holds a markdown checklist, one `- [ ] Phase <n>: <name>` line per
 plan phase, its text matching the phase heading in `# Technical plan` exactly
-(minus the `##`) — that text is `tickPhase`'s lookup key. `execute` flips boxes
+(minus the `###`) — that text is `tickPhase`'s lookup key. `execute` flips boxes
 to `- [x]` as phases complete via `tickPhase`. Phases live as a checklist inside
 the issue rather than as sub-issues, to keep the whole task in one place.
 
@@ -362,15 +364,19 @@ untouched>
 
 <one or two sentences on the phase ordering rationale>
 
-## Phase 1: <name>
+>>> ### Phase 1: <name>
 
 <plain-language prose/bullets of what changes>
 
 **Verify:** <the mechanical check that proves this phase>
 
-## Phase 2: <name>
+>>>
+
+>>> ### Phase 2: <name>
 
 …
+
+>>>
 
 ---
 
@@ -380,9 +386,9 @@ untouched>
 - [ ] Phase 2: <name>
 ```
 
-Every phase ends with its `**Verify:**` line, and every `# Progress` line
-matches its `## Phase <n>: <name>` heading text exactly (minus the `##`) —
-that exact match is `tickPhase`'s contract.
+Every phase ends with its `**Verify:**` line inside its own collapsible, and
+every `# Progress` line matches its `### Phase <n>: <name>` heading text
+exactly (minus the `###`) — that exact match is `tickPhase`'s contract.
 
 ## Status Mapping
 
