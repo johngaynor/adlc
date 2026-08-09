@@ -63,11 +63,11 @@ planning tier (projects, milestones, and initiatives). Each is documented below 
 signature and semantics; the concrete Linear MCP actions are tabulated under
 [Provider Mapping](#provider-mapping).
 
-### `createTask(taskRef?, title, brainstormMarkdown, project?, milestone?, labels?, status?) → taskRef`
+### `createTask(taskRef?, title, summaryMarkdown, project?, milestone?, labels?, status?) → taskRef`
 
 Create-or-retrofit. With no `taskRef`: creates a new issue with the given
 title, status `Backlog` (or the given `status`), and description seeded with the
-brainstorm artifact — the
+summary artifact — the
 brief 1–2 sentence preamble plus its collapsed `>>> ### Notes` block (see
 [Card Data Model](#card-data-model)). With a `taskRef` (an existing card):
 replaces the description with that same layout, carrying
@@ -87,7 +87,7 @@ already exists, its content is replaced in place; if not, it is appended. Re-run
 a stage never duplicates a block. Block boundaries per artifact (layout under
 [Card Data Model](#card-data-model)):
 
-- `Brainstorm` — from the start of the description to the first `---` divider (the
+- `Summary` — from the start of the description to the first `---` divider (the
   untitled preamble plus its collapsed Notes block).
 - `Specification` / `Technical plan` / `Progress` / `Outcome` — from the `---`
   divider immediately before the block's `# <name>` heading to the divider
@@ -104,7 +104,7 @@ the legacy section into its H1-after-divider form.
 
 Reads the issue and parses its description into a map of artifact name → markdown
 body using the block boundaries defined under `writeSection` — the untitled preamble
-parses as `Brainstorm`, each `# <name>` block under its own name — plus the
+parses as `Summary`, each `# <name>` block under its own name — plus the
 `# Progress` checklist as a list of `{text, done}` entries, and the issue's current
 status. This is how every stage
 determines its precondition before acting.
@@ -242,8 +242,8 @@ Title:  <feature name>
 Status: Backlog → Todo → In Progress → In Review → Done
 
 Description:
-  <brief 1–2 sentence task description>  ← brainstorm (untitled preamble)
-  >>> ### Notes … >>>                    ← brainstorm (collapsed key findings)
+  <brief 1–2 sentence task description>  ← issue (untitled preamble)
+  >>> ### Notes … >>>                    ← issue (collapsed key findings)
   ---
   # Specification                        ← spec: summary paragraph ending in a verdict…
   >>> ### Approach … >>>                 ← …then its three fixed collapsibles
@@ -262,7 +262,7 @@ Description:
 
 The canonical artifacts, exact and case-sensitive where named, are:
 
-- **`Brainstorm`** — the untitled preamble: 1–2 sentences that stand alone as a task
+- **`Summary`** — the untitled preamble: 1–2 sentences that stand alone as a task
   description at a glance, plus a collapsed `>>> ### Notes` block whose bullets carry
   problem, motivation, and success criteria sharply enough that a fresh session could
   spec from the card alone.
@@ -400,7 +400,7 @@ Backlog → Todo → In Progress → In Review → Done
 
 | Status | Set by |
 |---|---|
-| `Backlog` | `brainstorm` — set at issue creation (`createTask`) |
+| `Backlog` | `issue` — set at issue creation (`createTask`) |
 | `Todo` | `plan` — once `# Technical plan` and `# Progress` are written |
 | `In Progress` | `execute` — once the task branch/worktree is created |
 | `In Review` | `pr` — once the PR is open |
@@ -420,7 +420,7 @@ anywhere in the repo, so parallel agents cannot collide.
 
 - **Pre-code stages (`brainstorm`, `spec`, `plan`):** no branch exists yet, because no
   code has changed. The task's identity is the `taskRef` held in the invoking
-  agent's own session context — returned by `createTask` in `brainstorm` and threaded
+  agent's own session context — returned by `createTask` in `issue` and threaded
   forward. Cross-session resume (a different agent, or the same agent later) works by
   calling `findTasks` with a filter like "has `# Specification`, no `# Technical plan`", or by
   the user pasting the issue URL. There is no pointer file to read.
@@ -453,8 +453,8 @@ check from the intro — and refuses with the standard message when it is absent
 
 | Stage | Requires (must already exist) |
 |---|---|
-| `brainstorm` | Nothing on the card — this is the foundation stage; it creates the issue, or the shell when classification lands above issue level. The configured-provider requirement applies to the issue path (`createTask`); above-issue shells fall back to template-shaped stubs under `.ai/product/`, matching the planning-layer skills. |
-| `spec` | The brainstorm artifact — a non-empty description with no `# Specification` heading yet. |
+| `brainstorm` | Nothing on the card — this is the foundation stage; it hands the approved draft to `/adlc:issue`, which creates the card, or creates the shell when classification lands above issue level. The configured-provider requirement applies to the issue path (`createTask`); above-issue shells fall back to template-shaped stubs under `.ai/product/`, matching the planning-layer skills. |
+| `spec` | The summary artifact — a non-empty description with no `# Specification` heading yet. |
 | `plan` | `# Specification`. |
 | `execute` | `# Technical plan` and `# Progress`. |
 | `pr` | PM-optional / best-effort: if a task resolves, warns (does not refuse) when any `# Progress` box is unchecked; if no task resolves, no precondition at all. |

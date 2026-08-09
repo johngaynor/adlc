@@ -27,7 +27,7 @@ construct's own skill to flesh out.
 - `taskRef` (optional) — an existing issue URL or identifier to brainstorm
   against. When given, this run is a **retrofit**: the card already exists (in any
   shape — an old-format `## Idea` card, a bare stub, someone's freehand notes) and
-  this stage will replace its description with the brainstorm artifact, preserving
+  this stage will replace its description with the summary artifact, preserving
   the old content. A retrofit pins the level to issue — the construct already
   exists as a card — so step 2's classification is skipped. When omitted, this
   run **creates** the construct the classification lands on.
@@ -53,7 +53,7 @@ construct's own skill to flesh out.
    - Classification happens after the dialogue, not before — sizing an idea is
      only reliable once its scope has been talked through.
 3. **Draft the deliverable** for the chosen level:
-   - **Issue** — a concise title plus the brainstorm artifact per the seam's
+   - **Issue** — a concise title plus the summary artifact per the seam's
      Card Data Model:
      - **Brief description** — 1–2 sentences, no heading, that stand alone as
        the task description at a glance.
@@ -147,7 +147,7 @@ construct's own skill to flesh out.
 
 Either the approved draft has been handed to `/adlc:issue` and, through it, a
 `Backlog` card exists (created, or retrofitted in place) whose description is
-the brainstorm artifact — a brief 1–2 sentence description plus a collapsed
+the summary artifact — a brief 1–2 sentence description plus a collapsed
 `### Notes` block — with its metadata set and the user holding its URL; or
 the approved shell exists at the classified level — card fields filled,
 pending-marker description, in the PM or as its `.ai/product/` stub — with

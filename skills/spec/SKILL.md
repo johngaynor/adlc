@@ -5,7 +5,7 @@ description: Use when an ADLC task has been brainstormed and needs its specifica
 
 # Spec
 
-Turn a task's brainstorm artifact into a reviewed specification on the same
+Turn a task's summary artifact into a reviewed specification on the same
 card — the second stage of the ADLC lifecycle (`brainstorm → spec → plan → execute
 → pr`, see [`METHODOLOGY.md`](../../METHODOLOGY.md)).
 
@@ -24,14 +24,14 @@ card — the second stage of the ADLC lifecycle (`brainstorm → spec → plan �
 
 1. **Resolve the task.** Determine `taskRef` per the Arguments rule above.
 2. **Read and gate on the precondition.** Call `readTask(taskRef)`. It must have
-   the brainstorm artifact — a non-empty description (the brief summary, normally
+   the summary artifact — a non-empty description (the brief summary, normally
    with its collapsed Notes). If the description is empty, refuse and tell the
    user to run `/adlc:brainstorm` first — never draft a specification from
    scratch without an approved brainstorm. A card that already carries a
    `# Specification` block is a re-run: the block will be replaced cleanly.
 3. **Research.** Use the consuming repo's own Task Router (see
    [`METHODOLOGY.md`](../../METHODOLOGY.md) § 2) to find the guides, modules, and
-   existing specs relevant to the brainstorm artifact, and read them before
+   existing specs relevant to the summary artifact, and read them before
    drafting. Do not invent architecture the repo's own conventions already
    answer.
 4. **Draft the specification** per the pinned `# Specification` skeleton in
@@ -86,7 +86,7 @@ card — the second stage of the ADLC lifecycle (`brainstorm → spec → plan �
 
 ## Boundaries
 
-- **Ask First** before expanding scope beyond what the brainstorm artifact
+- **Ask First** before expanding scope beyond what the summary artifact
   describes — new requirements go back through `/adlc:brainstorm`, not silently
   into the spec.
 - **Never** start the plan or write code in this stage — that is `/adlc:plan` and
