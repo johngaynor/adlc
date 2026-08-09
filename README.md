@@ -88,9 +88,11 @@ milestone → issue, delineated in `reference/pm-seam.md` § Hierarchy.
 `/adlc:initiative` drafts the strategic goal; `/adlc:project` creates (or
 retrofits) the Linear project one level down, writing the **PRD** as its
 description and anchoring it to its initiative; `/adlc:breakdown-project`
-derives the PRD's milestone phase skeleton. Breaking the PRD down into issues
-filed into those phases is the next stage of that top-down flow (not yet
-implemented).
+derives the PRD's milestone phase skeleton; `/adlc:issue` creates one
+task-sized issue under its project and milestone — the tier's creation
+primitive, which `/adlc:brainstorm` delegates to. Breaking a whole PRD down
+into issues filed into those phases is the next stage of that top-down flow
+(not yet implemented).
 
 > **Requires: Linear.** `/adlc:brainstorm` through `/adlc:execute` need Linear
 > connected for the target repo (via the Linear MCP), set up in `/adlc:init`'s
@@ -103,7 +105,7 @@ implemented).
 | Skill | What it does | Status |
 |-------|--------------|--------|
 | `/adlc:init` | Scaffold the harness into the current repo (incl. permission settings); optionally connect Linear as the PM | ✅ implemented |
-| `/adlc:brainstorm` | Sharpen an idea into the task's issue (brief description + collapsed Notes) | ✅ implemented |
+| `/adlc:brainstorm` | Sharpen an idea into the task's brainstorm draft (brief description + collapsed Notes), then hand it to `/adlc:issue` for creation | ✅ implemented |
 | `/adlc:spec` | Research and write the task's specification into its issue (`# Specification`) | ✅ implemented |
 | `/adlc:plan` | Write the phased plan and progress checklist into the issue (`# Technical plan`, `# Progress`) | ✅ implemented |
 | `/adlc:execute` | Branch/worktree the task and work the plan phase-by-phase, ticking the issue live | ✅ implemented |
@@ -118,6 +120,7 @@ implemented).
 | `/adlc:breakdown-initiative` | Enumerate an initiative's contributing chunks and create them as initiative-attached shell projects — card metadata only, description "PRD pending"; with no PM configured, writes template-shaped stubs to `.ai/product/projects/` | ✅ implemented |
 | `/adlc:milestone` | Define an ordered checkpoint in a project and create (or retrofit) the templated Linear milestone after a confirm gate; with no PM configured, writes it to `.ai/product/milestones/` | ✅ implemented |
 | `/adlc:breakdown-project` | Derive a project PRD's ordered phase skeleton and create the milestones after one batch approval; with no PM configured, writes template-shaped stubs to `.ai/product/milestones/` | ✅ implemented |
+| `/adlc:issue` | Create (or retrofit) one task-sized issue — metadata (project, milestone, labels) + brainstorm top section only, pointing at spec → plan for the rest; with no PM configured, writes it to `.ai/product/issues/` | ✅ implemented |
 
 ## Project skills — extending the harness
 
@@ -171,6 +174,7 @@ adlc/
     ├── breakdown-initiative/  # planning layer: initiative → attached shell projects (PRDs pending)
     ├── milestone/           # planning layer: one ordered checkpoint → templated milestone in a project
     ├── breakdown-project/   # planning layer: project PRD → ordered milestone phase skeleton
+    ├── issue/               # planning layer: one task-sized change → metadata + top section (creation, incl. brainstorm's)
     ├── add-lesson/          # self-improvement: correction → lesson
     ├── add-skill/           # self-improvement: lesson/workflow → project skill
     ├── cleanup/             # utility: sweep merged worktrees, branches, and stale cards
