@@ -161,11 +161,15 @@ always lives in the description — never only in a document. Returns the
 `projectRef` (project URL or identifier) for the caller to hold in session
 context; like `taskRef`, it is never persisted to a shared pointer file.
 
-### `readProject(projectRef) → { name, description, initiative }`
+### `readProject(projectRef) → { name, description, initiative, summary, state, targetDate, resources }`
 
 Reads a project — its name, description (the PRD, or whatever freehand content
-predates one), and initiative membership (empty if unattached). This is how
-`/adlc:project` decides between retrofit input and a linkage prompt.
+predates one), initiative membership (empty if unattached), the card fields
+(`summary`, `state`, `targetDate`), and `resources`: the attached documents and
+external links as `{ title, url }` entries (document content is read on demand,
+not inlined). This is how `/adlc:project` decides between retrofit input and a
+linkage prompt, and how a retrofit sees a shell's breakdown-set metadata
+instead of re-deriving it.
 
 ### `attachProjectDoc(projectRef, title, markdown)`
 
@@ -208,10 +212,12 @@ Lists the workspace's initiatives — for a dialogue's "which initiative does
 this serve?" question, and the same-name pre-flight before `saveInitiative`
 creates one.
 
-### `readInitiative(initiativeRef) → { name, summary, description, status, targetDate }`
+### `readInitiative(initiativeRef) → { name, summary, description, status, targetDate, resources }`
 
 Reads one initiative's content — its outcome statement and success criteria —
-as context for downstream dialogue.
+as context for downstream dialogue, plus `resources`: the initiative's attached
+documents as `{ title, url }` entries (document content is read on demand, not
+inlined).
 
 ## Card Data Model
 
@@ -488,10 +494,10 @@ Config shape (all values verified live at init):
 | `findTasks` | search issues |
 | `resolveCurrentTask` | parse branch → look up issue by identifier |
 | `saveProject` | create project (team from config), or update project fields/description; initiative attach via the project's initiative fields — **never pass the update `id` parameter on create**: it accepts a project *name*, so an accidental pass turns create into a silent update |
-| `readProject` | get project |
+| `readProject` | get project with resources included (documents, links, attachments); document content on demand via get document |
 | `attachProjectDoc` | create project document |
 | `createMilestone` | create milestone — **never pass the update `id` parameter**: it accepts a milestone *name*, so an accidental pass turns create into a silent update of an existing milestone |
 | `listMilestones` | list project milestones |
 | `saveInitiative` | create initiative, or update initiative fields/description — **never pass the update `id` parameter on create**: it accepts an initiative *name*, so an accidental pass turns create into a silent update |
 | `listInitiatives` | list initiatives |
-| `readInitiative` | get initiative |
+| `readInitiative` | get initiative + list documents filtered by the initiative; document content on demand via get document |
