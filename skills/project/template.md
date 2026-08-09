@@ -45,6 +45,17 @@ resources:
 - <Observable check #1 — something you could verify true or false>
 - <Observable check #2>
 - <…>
+
+## Delivery
+
+- **Mode:** <everyone — each issue is prod-safe and lands on the default
+  branch as it completes | gated — prod-safe behind the named package or
+  feature flag | feature branch — intermediate states aren't prod-safe; work
+  accumulates on the named branch>
+- **Branch:** <required in feature-branch mode — the integration branch every
+  issue merges into, convention `feat/<project-slug>`; omit the line otherwise>
+- **User testing:** <optional — who tests, for how long, and what graduates it
+  to full release; omit the line when there is no testing period>
 ````
 
 ## Linear mapping
@@ -82,3 +93,10 @@ fields — **never pasted** into the description. The project's team comes from
   in the PRD.
 - Success criteria are observable checks, not vibes — they are what project
   updates report against, and what makes "is this shipped?" answerable.
+- **Delivery is the landing decision, machine-read.** `**Mode:**` holds exactly
+  one of `everyone`, `gated`, or `feature branch` — the code stages resolve
+  their git base branch from it per `reference/pm-seam.md` § Delivery
+  Resolution, so the labeled lines stay labeled lines, never prose. `gated`
+  names its package or flag; `feature branch` requires the `**Branch:**` line.
+  A missing section simply means the default branch — existing PRDs need no
+  migration.

@@ -38,3 +38,9 @@ Athletes can only read their data through fixed dashboards — any question with
 - An athlete can ask about any daily metric visible on their dashboard and get a correct answer.
 - Range and trend questions over the athlete's own history come back correct.
 - No query ever returns another athlete's data.
+
+## Delivery
+
+- **Mode:** feature branch — the chatbot is visible in the app shell the moment any of it ships, so intermediate states aren't prod-safe.
+- **Branch:** `feat/athlete-metrics-chatbot`
+- **User testing:** two weeks with the five pilot athletes before the branch merges; graduates when all five have asked at least one range question without a wrong answer.
