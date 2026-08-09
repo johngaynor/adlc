@@ -124,6 +124,7 @@ into issues filed into those phases is the next stage of that top-down flow
 | `/adlc:breakdown-initiative` | Enumerate an initiative's contributing chunks and create them as initiative-attached shell projects — card metadata only, description "PRD pending"; with no PM configured, writes template-shaped stubs to `.ai/product/projects/` | ✅ implemented |
 | `/adlc:milestone` | Define an ordered checkpoint in a project and create (or retrofit) the templated Linear milestone after a confirm gate; with no PM configured, writes it to `.ai/product/milestones/` | ✅ implemented |
 | `/adlc:breakdown-project` | Derive a project PRD's ordered phase skeleton and create the milestones after one batch approval; with no PM configured, writes template-shaped stubs to `.ai/product/milestones/` | ✅ implemented |
+| `/adlc:breakdown-milestone` | Derive a milestone's task-sized issues from its exit criteria + the PRD and file them into the checkpoint via `/adlc:issue` after one batch approval, verified by read-back | ✅ implemented |
 | `/adlc:issue` | Create (or retrofit) one task-sized issue — metadata (project, milestone, labels) + summary top section only, pointing at spec → plan for the rest; with no PM configured, writes it to `.ai/product/issues/` | ✅ implemented |
 
 ## Project skills — extending the harness
@@ -178,6 +179,7 @@ adlc/
     ├── breakdown-initiative/  # planning layer: initiative → attached shell projects (PRDs pending)
     ├── milestone/           # planning layer: one ordered checkpoint → templated milestone in a project
     ├── breakdown-project/   # planning layer: project PRD → ordered milestone phase skeleton
+    ├── breakdown-milestone/ # planning layer: milestone exit criteria + PRD → issues filed into the checkpoint
     ├── issue/               # planning layer: one task-sized change → metadata + top section (creation, incl. brainstorm's)
     ├── add-lesson/          # self-improvement: correction → lesson
     ├── add-skill/           # self-improvement: lesson/workflow → project skill

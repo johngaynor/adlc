@@ -16,7 +16,8 @@ depth lives on the issues later filed into each phase. This is a
 planning-layer skill operating under the hierarchy in
 [`reference/pm-seam.md`](../../reference/pm-seam.md) § Hierarchy; it talks to
 the PM through the seam's planning-tier operations only, and creates no
-issues — filing issues into the skeleton is the issue-breakdown stage's job.
+issues — filing issues into the skeleton is
+[`/adlc:breakdown-milestone`](../breakdown-milestone/SKILL.md)'s job.
 
 ## Arguments
 
@@ -75,8 +76,8 @@ issues — filing issues into the skeleton is the issue-breakdown stage's job.
    order — URLs constructed per the seam's Provider Mapping
    (`<project-url>/milestone/<milestoneRef>`), or file paths — and close by
    noting each sits at 0% until issues are filed into it: deriving those
-   issues from the PRD is the issue-breakdown stage, which consumes this
-   skeleton.
+   issues from the PRD is `/adlc:breakdown-milestone`, which consumes this
+   skeleton one checkpoint at a time.
 
 ## Boundaries
 
@@ -88,8 +89,8 @@ issues — filing issues into the skeleton is the issue-breakdown stage's job.
 - **Never** modify, rename, or reorder an existing milestone — this skill is
   additive; a same-name hit is resolved at the approval gate (adopt or
   rename), and no `milestoneRef` is ever passed to `saveMilestone`.
-- **Never** create issues or file issues into milestones here — that is the
-  issue-breakdown stage's job.
+- **Never** create issues or file issues into milestones here — that is
+  `/adlc:breakdown-milestone`'s job.
 - **Ask First** before deriving phases beyond what the PRD states.
 
 ## Done when
@@ -98,4 +99,4 @@ Every approved phase exists as a milestone in the project, in the approved
 order after any pre-existing checkpoints (or as template-shaped stubs under
 `.ai/product/milestones/` with no PM), each create result is reported, and
 the user knows the skeleton fills downstream — issues derived from the PRD,
-filed into the phases by the issue-breakdown stage.
+filed into the phases by `/adlc:breakdown-milestone`.
