@@ -33,13 +33,19 @@ breakdown stage's job.
 2. **Pre-flight the checkpoint order.** With Linear configured, call
    `listMilestones(projectRef)` per `reference/pm-seam.md` and show the
    project's existing milestones in order, so the user sees where the new
-   checkpoint lands (always at the end — the seam exposes no reordering). A
+   checkpoint lands (always at the end — the seam exposes no reordering). The
+   listing also fixes the new checkpoint's number: names follow the seam's
+   § Hierarchy Naming rule (`M<n>: <Name>`), so the next checkpoint takes the
+   next `n`; a checkpoint the user places mid-sequence in an already-numbered
+   project is that rule's per-case question — next number, or renumber the
+   siblings — never an automatic renumber. A
    same-name hit becomes a question, never a silent write: **retrofit** that
    milestone (its `milestoneRef` flows to step 5) or **rename** the new one.
 3. **Sharpen the template's parts**, one question at a time, until each clears
    its bar in [`template.md`](template.md):
-   - **Name** — 1–4 words, outcome-flavored: a state the project reaches
-     ("Beta", "Coach can view"), never a task.
+   - **Name** — the `M<n>:` prefix from step 2's pre-flight, per the seam's
+     § Hierarchy Naming, then 1–4 words, outcome-flavored: a state the project
+     reaches ("M2: Beta", "M3: Coach can view"), never a task.
    - **Description** — 1–3 sentences of exit criteria: what "done" means for
      this phase. Spec-level detail is declined, not stored — it belongs on the
      milestone's issues per the seam's § Hierarchy.

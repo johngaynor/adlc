@@ -15,7 +15,7 @@ targetDate: <YYYY-MM-DD, optional>
 project: <name of the project this milestone belongs to>
 ---
 
-# <Name — the checkpoint, 1–4 words, outcome-flavored>
+# <Name — M<n>: then the checkpoint, 1–4 words, outcome-flavored>
 
 <1–3 sentences of exit criteria — what "done" means for this phase. Anything
 more detailed belongs on the milestone's issues.>
@@ -38,10 +38,11 @@ rolling up the milestone's issues and is never set:
 
 ## Rules
 
-- **Name** is 1–4 words and outcome-flavored — a state the project reaches,
-  never a task:
-  - ✅ `Beta`, `Coach can view`, `Answers single-day lookups`
-  - ❌ `Build the query tools`, `Sprint 3`
+- **Name** is the sequence prefix `M<n>: ` (per `reference/pm-seam.md`
+  § Hierarchy Naming) followed by 1–4 words, outcome-flavored — a state the
+  project reaches, never a task:
+  - ✅ `M1: Beta`, `M2: Coach can view`, `M1: Answers single-day lookups`
+  - ❌ `Build the query tools`, `Sprint 3`, `Beta` (no sequence prefix)
 - **Phase-level only.** The description is exit criteria someone could check
   true or false — what "done" means for this phase. Spec-level detail is
   declined, not stored here; it belongs on the milestone's issues per
