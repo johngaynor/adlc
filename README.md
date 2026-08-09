@@ -124,7 +124,7 @@ into issues filed into those phases is the next stage of that top-down flow
 | `/adlc:breakdown-initiative` | Enumerate an initiative's contributing chunks and create them as initiative-attached shell projects — card metadata only, description "PRD pending"; with no PM configured, writes template-shaped stubs to `.ai/product/projects/` | ✅ implemented |
 | `/adlc:milestone` | Define an ordered checkpoint in a project and create (or retrofit) the templated Linear milestone after a confirm gate; with no PM configured, writes it to `.ai/product/milestones/` | ✅ implemented |
 | `/adlc:breakdown-project` | Derive a project PRD's ordered phase skeleton and create the milestones after one batch approval; with no PM configured, writes template-shaped stubs to `.ai/product/milestones/` | ✅ implemented |
-| `/adlc:issue` | Create (or retrofit) one task-sized issue — metadata (project, milestone, labels) + brainstorm top section only, pointing at spec → plan for the rest; with no PM configured, writes it to `.ai/product/issues/` | ✅ implemented |
+| `/adlc:issue` | Create (or retrofit) one task-sized issue — metadata (project, milestone, labels) + summary top section only, pointing at spec → plan for the rest; with no PM configured, writes it to `.ai/product/issues/` | ✅ implemented |
 
 ## Project skills — extending the harness
 

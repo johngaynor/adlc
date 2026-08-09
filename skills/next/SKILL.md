@@ -30,7 +30,7 @@ neither.
 
   | Observed state | Last completed stage |
   |---|---|
-  | Brainstorm artifact only (non-empty description, no `# Specification`) | brainstorm |
+  | Summary artifact only (non-empty description, no `# Specification`) | brainstorm |
   | `# Specification`, no `# Technical plan` | spec |
   | `# Technical plan` + `# Progress`, status `Todo` | plan |
   | `# Progress` all checked, status `In Progress` | execute |

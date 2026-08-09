@@ -5,7 +5,7 @@ shape of the local mirror at `.ai/product/issues/<kebab-slug>.md`. The skill
 fills this skeleton from the dialogue; it never invents sections beyond
 these. A filled copy carries everything the real Linear issue needs at
 creation — no information gap between the local file and the Linear entity.
-The body below the H1 is the **brainstorm top section** only: the issue is
+The body below the H1 is the **summary top section** only: the issue is
 the lifecycle's living card, and every later block (`# Specification`,
 `# Technical plan`, `# Progress`, `# Outcome`) is appended by its own stage
 per `reference/pm-seam.md` § Card Data Model — the template deliberately
@@ -48,7 +48,7 @@ fields — **never pasted** into the description. The issue's team comes from
 | `project` | `project` | the parent project — the standard path; an unattached issue is the exception |
 | `milestone` | `milestone` | a checkpoint within that `project` — never set without it (a milestone never spans projects, see `reference/pm-seam.md` § Hierarchy) |
 | `# <Name>` H1 | `title` | the issue's title |
-| Everything below the H1 | `description` | the brainstorm top section — the untitled preamble plus its collapsed Notes; later stages append their own blocks below it |
+| Everything below the H1 | `description` | the summary top section — the untitled preamble plus its collapsed Notes; later stages append their own blocks below it |
 
 ## Rules
 

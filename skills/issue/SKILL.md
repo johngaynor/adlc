@@ -7,7 +7,7 @@ description: Use when the user wants to create or define an issue — one task-s
 
 Create an **issue** — one task-sized change, the lifecycle card whose
 description becomes the canonical living document — with its metadata layer
-and brainstorm top section, per the hierarchy in
+and summary top section, per the hierarchy in
 [`reference/pm-seam.md`](../../reference/pm-seam.md) § Hierarchy. This is the
 issue-tier member of the creation family (`/adlc:initiative` →
 `/adlc:project` → `/adlc:milestone` → this), and the single owner of issue
