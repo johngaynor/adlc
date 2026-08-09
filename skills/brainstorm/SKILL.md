@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: Use when starting a new piece of work from a rough idea at any altitude — the user wants to kick off an ADLC task, or doesn't yet know whether the idea is an initiative, project, milestone, or issue. Runs a collaborative dialogue to sharpen the idea, classifies which level of the hierarchy it belongs at, then creates the right construct — the task's card, or a metadata-only shell handed to its construct skill.
+description: Use when starting a new piece of work from a rough idea at any altitude — the user wants to kick off an ADLC task, or doesn't yet know whether the idea is an initiative, project, milestone, or issue. Runs a collaborative dialogue to sharpen the idea, classifies which level of the hierarchy it belongs at, then lands it there — an issue-sized draft is handed to /adlc:issue for creation; an idea above issue level becomes a metadata-only shell handed to its construct skill.
 ---
 
 # Brainstorm
@@ -12,9 +12,13 @@ lifecycle (`brainstorm → spec → plan → execute → pr`, see
 sounds like a task may be a whole initiative, and vice versa. The dialogue runs
 first, then the idea is classified per the hierarchy in
 [`reference/pm-seam.md`](../../reference/pm-seam.md) § Hierarchy. An
-issue-sized idea becomes the task's card exactly as before — this remains the
-only lifecycle stage that can run before the card exists. An idea above issue
-level becomes a metadata-only **shell** (the pattern pinned by
+issue-sized idea's approved draft is handed to
+[`/adlc:issue`](../issue/SKILL.md) — the single owner of issue creation — to
+create or retrofit the task's card; this remains the only lifecycle stage that
+can run before the card exists, and the division of labor holds: this stage
+owns the sharpening dialogue, `/adlc:issue` the metadata questions (parent
+project, milestone, labels) and the write. An idea above issue level becomes a
+metadata-only **shell** (the pattern pinned by
 [`/adlc:breakdown-initiative`](../breakdown-initiative/SKILL.md)) handed to its
 construct's own skill to flesh out.
 
@@ -74,14 +78,17 @@ construct's own skill to flesh out.
    anything is created or overwritten — never touch the PM or a file on a
    draft the user hasn't seen.
 5. **Create the approved deliverable.**
-   - **Issue** — call `createTask(title, brainstormMarkdown)` per
-     `reference/pm-seam.md`:
-     - **No existing card:** creates the issue with the approved title and
-       artifact, status `Backlog` — no separate `setStatus` call is needed;
-       `createTask` sets it per the seam's Status Mapping.
-     - **Existing card (retrofit):** replaces the description with the approved
-       artifact, carrying the old description's content into the Notes dropdown
-       underneath the brief description so nothing is lost.
+   - **Issue** — delegate the write to [`/adlc:issue`](../issue/SKILL.md),
+     threading the approved title and artifact, this run's `taskRef` when it
+     is a retrofit, and any parent (project or milestone) the dialogue
+     happened to surface. That skill owns everything from here: the metadata
+     questions its template requires, the `createTask` call per
+     `reference/pm-seam.md` (status `Backlog` on create; old content
+     preserved into Notes on a retrofit), the URL report, and the hand-off to
+     the workflow bridge with `completedStage: brainstorm`. This stage makes
+     no PM write and no bridge call of its own — the threaded,
+     already-approved draft satisfies `/adlc:issue`'s approval gate, which
+     re-prompts only if its metadata dialogue changes the draft.
    - **Shell, Linear configured** — pre-flight for a same-name hit first
      (`listInitiatives` / `listMilestones` per `reference/pm-seam.md`; the
      provider's native project listing, per the seam's discipline clause) — a
@@ -99,14 +106,13 @@ construct's own skill to flesh out.
      created as needed): the frontmatter filled with the approved fields, the
      `# <Name>` H1, and the same pending-marker as the body — exactly as
      `/adlc:breakdown-initiative` writes project shells. The **issue** path
-     still requires a configured provider, per the seam's Preconditions
-     Contract.
+     needs no such branch here — its no-PM fallback belongs to
+     `/adlc:issue`, which writes the draft under `.ai/product/issues/`.
 6. **Report and hand off.**
-   - **Issue** — give the user the issue URL and hold its `taskRef` in session
-     context — there is no shared pointer file (see `reference/pm-seam.md`
-     § Task Identity Resolution). Then invoke the workflow bridge
-     ([`/adlc:next`](../next/SKILL.md)) with `completedStage: brainstorm` and
-     the `taskRef` — the bridge owns the lifecycle order and what comes next.
+   - **Issue** — nothing further: the URL report and the workflow-bridge
+     hand-off ([`/adlc:next`](../next/SKILL.md) with
+     `completedStage: brainstorm`) ride with the `/adlc:issue` delegation in
+     step 5 — the bridge owns the lifecycle order and what comes next.
    - **Shell** — give the user the URL (or file path), then prompt (use the
      AskUserQuestion tool; fall back to a plain-text question if unavailable):
      - **Flesh out now** — invoke the construct's skill in this same session,
@@ -132,14 +138,18 @@ construct's own skill to flesh out.
   the Notes dropdown.
 - **Never** write code, create a branch, or touch the task's worktree here — that
   starts at `/adlc:execute`.
+- **Never** call `createTask` directly from this stage — creation is
+  `/adlc:issue`'s surface; this stage's output is the approved draft it
+  threads through.
 - **Ask First** before broadening scope beyond what the user described.
 
 ## Done when
 
-Either a `Backlog` card exists (created, or retrofitted in place) whose
-description is the brainstorm artifact — a brief 1–2 sentence description plus
-a collapsed `### Notes` block — with its URL reported and the hand-off passed
-through the bridge; or the approved shell exists at the classified level —
-card fields filled, pending-marker description, in the PM or as its
-`.ai/product/` stub — with its URL or path reported and the flesh-out prompt
-resolved: the construct's skill invoked, or Stop here chosen.
+Either the approved draft has been handed to `/adlc:issue` and, through it, a
+`Backlog` card exists (created, or retrofitted in place) whose description is
+the brainstorm artifact — a brief 1–2 sentence description plus a collapsed
+`### Notes` block — with its metadata set and the user holding its URL; or
+the approved shell exists at the classified level — card fields filled,
+pending-marker description, in the PM or as its `.ai/product/` stub — with
+its URL or path reported and the flesh-out prompt resolved: the construct's
+skill invoked, or Stop here chosen.

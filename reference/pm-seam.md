@@ -63,14 +63,21 @@ planning tier (projects, milestones, and initiatives). Each is documented below 
 signature and semantics; the concrete Linear MCP actions are tabulated under
 [Provider Mapping](#provider-mapping).
 
-### `createTask(title, brainstormMarkdown) → taskRef`
+### `createTask(taskRef?, title, brainstormMarkdown, project?, milestone?, labels?, status?) → taskRef`
 
-Create-or-retrofit. With no existing card: creates a new issue with the given
-title, status `Backlog`, and description seeded with the brainstorm artifact — the
+Create-or-retrofit. With no `taskRef`: creates a new issue with the given
+title, status `Backlog` (or the given `status`), and description seeded with the
+brainstorm artifact — the
 brief 1–2 sentence preamble plus its collapsed `>>> ### Notes` block (see
-[Card Data Model](#card-data-model)). With an existing card (the caller passes
-the card's `taskRef` in): replaces the description with that same layout, carrying
-the old description's content into the Notes dropdown so nothing is lost. Returns
+[Card Data Model](#card-data-model)). With a `taskRef` (an existing card):
+replaces the description with that same layout, carrying
+the old description's content into the Notes dropdown so nothing is lost, and
+updates any metadata fields given. The optional metadata is the issue's card
+layer, per the tier's template (`skills/issue/template.md`): `project` (the
+parent project — the standard path; an unattached issue is the exception),
+`milestone` (a checkpoint within that `project` — never passed without it),
+and `labels` (applied under the mapping's append-before-write rule: on a
+retrofit the existing set is read and appended to, never replaced). Returns
 the `taskRef` (the issue identifier/URL) for the caller to hold in session context.
 
 ### `writeSection(taskRef, sectionName, markdown)`
@@ -244,7 +251,9 @@ Description:
   >>> ### Test & coverage … >>>
   >>> ### Risks & unknowns … >>>         ← spec (blockers resolved before plan)
   ---
-  # Technical plan                       ← written by plan
+  # Technical plan                       ← plan: ordering rationale…
+  >>> ### Phase 1 … >>>                  ← …then one collapsible per phase
+  >>> ### Phase 2 … >>>
   ---
   # Progress                             ← written by plan (checklist), ticked by execute
   ---
@@ -273,7 +282,7 @@ No skill invents an artifact outside this list.
 
 `# Progress` holds a markdown checklist, one `- [ ] Phase <n>: <name>` line per
 plan phase, its text matching the phase heading in `# Technical plan` exactly
-(minus the `##`) — that text is `tickPhase`'s lookup key. `execute` flips boxes
+(minus the `###`) — that text is `tickPhase`'s lookup key. `execute` flips boxes
 to `- [x]` as phases complete via `tickPhase`. Phases live as a checklist inside
 the issue rather than as sub-issues, to keep the whole task in one place.
 
@@ -355,15 +364,19 @@ untouched>
 
 <one or two sentences on the phase ordering rationale>
 
-## Phase 1: <name>
+>>> ### Phase 1: <name>
 
 <plain-language prose/bullets of what changes>
 
 **Verify:** <the mechanical check that proves this phase>
 
-## Phase 2: <name>
+>>>
+
+>>> ### Phase 2: <name>
 
 …
+
+>>>
 
 ---
 
@@ -373,9 +386,9 @@ untouched>
 - [ ] Phase 2: <name>
 ```
 
-Every phase ends with its `**Verify:**` line, and every `# Progress` line
-matches its `## Phase <n>: <name>` heading text exactly (minus the `##`) —
-that exact match is `tickPhase`'s contract.
+Every phase ends with its `**Verify:**` line inside its own collapsible, and
+every `# Progress` line matches its `### Phase <n>: <name>` heading text
+exactly (minus the `###`) — that exact match is `tickPhase`'s contract.
 
 ## Status Mapping
 
@@ -484,7 +497,7 @@ Config shape (all values verified live at init):
 
 | Operation | Linear MCP action(s) |
 |---|---|
-| `createTask` | create issue, or read issue → update issue description |
+| `createTask` | create issue (`project`, `milestone`, `labels`, `state` params carry the metadata), or read issue → update issue description/fields — on update, `labels` replaces the full set, so read-and-append first |
 | `writeSection` | update issue description |
 | `readTask` | read issue |
 | `tickPhase` | update description checkbox |
