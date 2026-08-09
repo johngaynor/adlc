@@ -45,10 +45,12 @@ issues — filing issues into the skeleton is the issue-breakdown stage's job.
    ordered phases the PRD implies and refine them with the user. Each phase
    gets the milestone template's fields
    ([`skills/milestone/template.md`](../milestone/template.md)): a **name**
-   (1–4 words, outcome-flavored — a state the project reaches, never a task),
+   (the `M<n>: ` prefix per the seam's § Hierarchy Naming — numbering
+   continues after the step 2 checkpoints — then 1–4 words, outcome-flavored:
+   a state the project reaches, never a task),
    a **description** (1–3 sentences of exit criteria), and a **target date**
    only when the user has a real one. Settle the order here — creation order
-   is checkpoint order. Spec-level detail is declined, not stored: it belongs
+   is checkpoint order, and the order fixes each phase's `n`. Spec-level detail is declined, not stored: it belongs
    on the phase's issues, per the seam's § Hierarchy.
 4. **Present the skeleton for approval.** The full ordered list — names, exit
    criteria, dates, and where it lands relative to the existing checkpoints —

@@ -56,6 +56,24 @@ The decision test, applied top-down:
 - **One agent can spec → plan → PR it** → issue; anything that outgrows that →
   split it, or promote it a level.
 
+### Naming
+
+Milestone and project names carry their upstream context, so a name quoted
+outside its parent — in a search result, a flat list, a status update — still
+reveals where it sits. Skills that name these constructs follow this rule and
+never restate it:
+
+- **Milestones** are named `M<n>: <Name>`, `n` sequential in checkpoint order
+  within the project, counting existing checkpoints — a project with two
+  checkpoints gets `M3:` next. When a new checkpoint belongs mid-sequence in a
+  project whose milestones are already numbered, the creating skill surfaces
+  the conflict and asks per case — take the next creation-order number, or
+  renumber the siblings; never an automatic renumber.
+- **Initiative-attached projects** are named `<Ref>: <Name>`, where `<Ref>` is
+  a 1–3 word shorthand for the initiative, agreed in dialogue and reused
+  across sibling projects — derive it from already-attached siblings' names
+  before inventing one. Projects with no initiative stay freeform.
+
 ## Operations
 
 Seventeen operations make up the seam — nine at the issue tier, then eight at the

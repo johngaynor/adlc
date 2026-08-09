@@ -1,9 +1,9 @@
 ---
 targetDate: 2026-02-01
-project: Daily-metrics chatbot
+project: Athlete Q&A: Daily-metrics chatbot
 ---
 
-# Answers single-day lookups
+# M1: Answers single-day lookups
 
 Athletes get a correct conversational answer to any single-day question ("what
 was my sleep on Tuesday?") about a metric they can already see on their
