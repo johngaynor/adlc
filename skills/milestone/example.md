@@ -1,6 +1,6 @@
 ---
 targetDate: 2026-02-01
-project: Daily-metrics chatbot
+project: Athlete Q&A: Daily-metrics chatbot
 ---
 
 # M1: Answers single-day lookups

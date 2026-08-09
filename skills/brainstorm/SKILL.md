@@ -70,7 +70,10 @@ construct's own skill to flesh out.
      `state`, `targetDate`, plus the initiative link, offered from
      `listInitiatives()` and skippable; [`milestone`](../milestone/template.md)
      — the step 2 project, name, `targetDate`, and its 1–3 sentence exit
-     criteria if the dialogue already produced them). No description depth —
+     criteria if the dialogue already produced them). Shell names follow the
+     seam's § Hierarchy Naming: a project shell linked to an initiative takes
+     its `<Ref>: ` shorthand prefix, and a milestone shell takes the next
+     `M<n>:` in its project's checkpoint order. No description depth —
      the Notes block, PRD content, and solution design belong to the
      construct's own skill, not the shell.
 4. **Confirm with the user.** Present the draft — title and artifact, or shell

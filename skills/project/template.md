@@ -20,7 +20,7 @@ resources:
   - <URL to other relevant context — e.g. the design file with the UI flows>
 ---
 
-# <Name — the shippable chunk, named by its deliverable>
+# <Name — the shippable chunk, named by its deliverable; `<Ref>: ` prefix when initiative-attached>
 
 > <One-sentence outcome — what ships when this project is done.>
 
@@ -79,8 +79,11 @@ fields — **never pasted** into the description. The project's team comes from
 ## Rules
 
 - **Name** is the shippable chunk, named by its deliverable — short and
-  concrete:
-  - ✅ `Weekly check-in flow`, `Coach dashboard`, `Offline logging`
+  concrete; when the project serves an initiative, it carries that
+  initiative's `<Ref>: ` shorthand prefix per `reference/pm-seam.md`
+  § Hierarchy Naming (freeform when unattached):
+  - ✅ `Coaching: Weekly check-in flow`, `Coaching: Coach dashboard`
+    (attached), `Offline logging` (unattached)
   - ❌ `Q3 improvements`, `Misc fixes`, `Training` (a domain that never
     completes is a label, not a project — see `reference/pm-seam.md`
     § Hierarchy)

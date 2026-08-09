@@ -7,7 +7,7 @@ resources:
   - https://www.figma.com/physiq/daily-metrics-chatbot-flows
 ---
 
-# Daily-metrics chatbot
+# Athlete Q&A: Daily-metrics chatbot
 
 > Athletes can ask free-form questions about their own daily metrics in chat and get correct, conversational answers.
 

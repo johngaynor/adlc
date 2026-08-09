@@ -67,7 +67,11 @@ the downstream breakdown stage.
    with no upstream material, the full question set runs exactly as before.
    Stop there: no solution design, no issue or milestone breakdown.
 4. **Draft against the template.** Render the ingredients into the
-   [`template.md`](template.md) format — the Name, the PRD body, and the card
+   [`template.md`](template.md) format — the Name (when step 1 anchored an
+   initiative, prefixed `<Ref>: ` per the seam's § Hierarchy Naming, reusing
+   the shorthand its attached siblings already carry; freeform when
+   unattached — and on a retrofit that newly attaches an initiative, the
+   prefixed rename is part of this draft), the PRD body, and the card
    fields (`state`, `targetDate`, `summary`, `resources`), defaulting each
    field to its existing value from step 1 on a retrofit — and present the draft
    for the user's approval. Iterate until approved. A worked example lives at

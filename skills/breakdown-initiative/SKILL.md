@@ -30,7 +30,10 @@ the PM through the seam's planning-tier operations only.
    with no PM configured, the initiative may instead be a draft under
    `.ai/product/initiatives/`; read that.
 2. **Enumerate the chunks in dialogue.** One question at a time, propose and
-   refine the contributing projects. Each chunk gets a **name** and its
+   refine the contributing projects. Each chunk gets a **name** — carrying the
+   initiative's `<Ref>: ` shorthand prefix per the seam's § Hierarchy Naming:
+   agree the shorthand once in this dialogue (reusing what already-attached
+   siblings carry, if any) and apply it to every chunk — and its
    **metadata layer** — the frontmatter fields of
    [`skills/project/template.md`](../project/template.md): `summary` (the
    chunk's outcome, 1–2 sentences, max 255 chars), `state` (default `Backlog`
