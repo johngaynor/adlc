@@ -100,14 +100,17 @@ A card still carrying legacy `## <name>` sections from before this layout is
 migrated on touch: the first stage that would write one of these blocks rewrites
 the legacy section into its H1-after-divider form.
 
-### `readTask(taskRef) → { sections: {name→markdown}, checklist: [{text, done}], status }`
+### `readTask(taskRef) → { sections: {name→markdown}, checklist: [{text, done}], status, project? }`
 
 Reads the issue and parses its description into a map of artifact name → markdown
 body using the block boundaries defined under `writeSection` — the untitled preamble
 parses as `Brainstorm`, each `# <name>` block under its own name — plus the
 `# Progress` checklist as a list of `{text, done}` entries, and the issue's current
-status. This is how every stage
-determines its precondition before acting.
+status. `project` is the issue's project reference when it belongs to one —
+the provider's issue read already carries it (see
+[Provider Mapping](#provider-mapping)), so this is surfaced, not fetched. This
+is how every stage determines its precondition before acting, and how the code
+stages reach the project for [Delivery Resolution](#delivery-resolution).
 
 ### `tickPhase(taskRef, phaseText, done=true)`
 
@@ -437,6 +440,28 @@ anywhere in the repo, so parallel agents cannot collide.
   is worktree-local and listed in that worktree's gitignore — it is never committed and
   never read by another agent.
 
+## Delivery Resolution
+
+How a code stage (`execute`, `pr`) picks the git **base branch** — the branch
+the task branch is cut from, and the branch its PR merges into — from the
+task's project. This is the single pinned rule; the stages reference it and
+never restate it:
+
+1. `readTask(taskRef).project` — no project → the repo's default branch.
+2. `readProject(project)` — the PRD's `## Delivery` section (its shape is
+   pinned in `skills/project/template.md`) — no section, or an unreadable
+   PRD → the default branch.
+3. The section's `**Mode:**` line decides: `feature branch` → the base is the
+   branch named on its `**Branch:**` line; `everyone` and `gated` → the
+   default branch (gating is a runtime concern, not a git one).
+
+Resolution is best-effort and never blocks a stage — any failure along the
+chain falls back to the default branch, so projects without a `## Delivery`
+section keep today's behavior. The named feature branch is the project's
+integration line: every issue under the project builds on and merges into it.
+Merging that branch to the default branch when the project completes is
+outside the issue lifecycle's scope.
+
 ## Preconditions Contract
 
 Each stage reads the issue via `readTask` before acting and refuses to proceed if its
@@ -499,7 +524,7 @@ Config shape (all values verified live at init):
 |---|---|
 | `createTask` | create issue (`project`, `milestone`, `labels`, `state` params carry the metadata), or read issue → update issue description/fields — on update, `labels` replaces the full set, so read-and-append first |
 | `writeSection` | update issue description |
-| `readTask` | read issue |
+| `readTask` | read issue — the response's project field fills the returned `project` |
 | `tickPhase` | update description checkbox |
 | `applyLabel` | list team labels → create team label (only if missing) → update issue labels to the **current set plus the new label**. The append-before-write is mandatory: Linear's label update replaces the issue's full label set, so writing only the new label would silently strip every label already on the issue. |
 | `setStatus` | update issue state |
