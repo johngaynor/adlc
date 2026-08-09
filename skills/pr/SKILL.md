@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Use when work is complete and the user wants to open a pull request — "ship it", "open a PR", "put up a PR". This is the ADLC `pr` lifecycle stage: runs validation, commits on a fresh branch, pushes, opens a PR with a structured description, and — when a task resolves in the configured PM — advances it to `In Review` and spawns a background poller that moves it to `Done` once the PR merges.
+description: Use when work is complete and the user wants to open a pull request — "ship it", "open a PR", "put up a PR". This is the ADLC `pr` lifecycle stage: runs validation, commits on a fresh branch, pushes, opens a PR with a structured description, and — when a task resolves in the configured PM — advances it to `In Review` and spawns a background poller that dispatches `pr-feedback` on new review comments and moves it to `Done` once the PR merges.
 ---
 
 # Open a PR
@@ -89,11 +89,25 @@ current checkout isn't on the task branch, `cd` into that worktree first.
      successful resolution means the default branch keeps moving in the same
      area and a human should look. Report every action taken (resolved and
      pushed, escalated, or capped out).
+   - **Watch for new comments on the same polls.** Each poll, also list the
+     PR's in-scope comments — inline review-thread comments
+     (`gh api repos/<owner>/<name>/pulls/<n>/comments`) and conversation
+     comments (`gh api repos/<owner>/<name>/issues/<n>/comments`) — and filter
+     out bot authors (`user.type == "Bot"`) and IDs already in the in-process
+     seen set (every ID ever dispatched, plus every reply a feedback run
+     posts, is added on sight). When new IDs remain, run the
+     [`pr-feedback`](../pr-feedback/SKILL.md) procedure in its background mode
+     with those IDs. **Single-flight:** never start a second feedback run
+     while one is in flight — comments arriving mid-run stay queued for the
+     next dispatch, after the current run reports. Per-poll work stays
+     bounded: the one `gh pr view` plus these two comment lists.
    - If the PR is closed without merging, or the poll budget runs out (stop
      after roughly a day of polling), report and leave the card untouched.
    - The poller writes **nothing else** — no sections, no labels, no
-     worktree/branch removal. Its only write outside the `Done` status is the
-     merge-commit push made through the `resolve-conflict` procedure above.
+     worktree/branch removal. Its only writes outside the `Done` status are the
+     merge-commit push made through the `resolve-conflict` procedure and the
+     validated commits and per-comment replies made through the `pr-feedback`
+     procedure above.
 
    Known limitation: the poller lives only as long as this session. If the
    session ends before the PR merges, the card stays `In Review` until
@@ -115,10 +129,14 @@ current checkout isn't on the task branch, `cd` into that worktree first.
 - **Never** let the `In Review` status update block or fail PR creation — task
   resolution is best-effort and always secondary to the PR itself, and its absence
   (no PM configured, or an unmapped branch) is not an error.
-- **Never** let the poller write anything beyond the `Done` status and the
+- **Never** let the poller write anything beyond the `Done` status, the
   merge-commit push made through the
-  [`resolve-conflict`](../resolve-conflict/SKILL.md) procedure — no sections,
-  no labels, no worktree or branch removal.
+  [`resolve-conflict`](../resolve-conflict/SKILL.md) procedure, and the
+  validated commits and per-comment replies made through the
+  [`pr-feedback`](../pr-feedback/SKILL.md) procedure — no sections, no labels,
+  no worktree or branch removal.
+- **Never** let the poller run two feedback dispatches concurrently — one
+  `pr-feedback` run at a time; new comments queue for the next dispatch.
 - **Never** let the poller force-push or resolve a conflict outside
   `resolve-conflict`'s triviality test — non-trivial conflicts are reported,
   never guessed at.
@@ -133,6 +151,7 @@ current checkout isn't on the task branch, `cd` into that worktree first.
 The PR is open, validation passed with evidence, and the URL is reported. When
 `resolveCurrentTask()` resolved an issue from the branch, its status is now
 `In Review` and the background poller is watching the PR — moving it to `Done` on
-merge, and clearing trivial merge conflicts along the way via
-[`resolve-conflict`](../resolve-conflict/SKILL.md); when it didn't (no PM
+merge, clearing trivial merge conflicts along the way via
+[`resolve-conflict`](../resolve-conflict/SKILL.md), and dispatching
+[`pr-feedback`](../pr-feedback/SKILL.md) when new review comments appear; when it didn't (no PM
 configured, or a non-task branch), the PR alone is the completed artifact.
