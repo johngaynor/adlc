@@ -96,8 +96,8 @@ the downstream breakdown stage.
      PRD's phase skeleton. Its own no-PM fallback covers the draft-only path,
      so this option is available in both modes.
    - **Stop here** — end cleanly, noting what remains downstream: milestones
-     via `/adlc:breakdown-project`, then issues via the issue-breakdown
-     stage, which consumes this PRD as its input.
+     via `/adlc:breakdown-project`, then issues via
+     `/adlc:breakdown-milestone`, which consumes this PRD as its input.
 
 ## Boundaries
 
