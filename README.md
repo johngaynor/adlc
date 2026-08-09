@@ -112,7 +112,7 @@ implemented).
 | `/adlc:cleanup` | Sweep merged task worktrees (and their branches) and move merged-PR issues to `Done` | ✅ implemented |
 | `/adlc:resolve-conflict` | Resolve a PR's trivial merge conflicts (merge-from-main, validated, plain push); escalate anything non-trivial | ✅ implemented |
 | `/adlc:pr-feedback` | Address every in-scope human comment on a PR — implement with validated plain-pushed commits, or reply with merits-based pushback; poller-dispatched or standalone | ✅ implemented |
-| `/adlc:initiative` | Sharpen a strategic goal into a paste-ready initiative draft (templated Name + Description); with no PM configured, writes it to `.ai/product/initiatives/` | ✅ implemented |
+| `/adlc:initiative` | Sharpen a strategic goal and create the Linear initiative (templated Name + Description + card fields); with no PM configured, writes it to `.ai/product/initiatives/` | ✅ implemented |
 | `/adlc:project` | Define a shippable chunk and write its PRD as the Linear project's description (create or retrofit, initiative-anchored); with no PM configured, writes it to `.ai/product/projects/` | ✅ implemented |
 | `/adlc:breakdown-projects` | Enumerate an initiative's contributing chunks and create them as initiative-attached shell projects ("PRD pending"); with no PM configured, writes stubs to `.ai/product/projects/` | ✅ implemented |
 | `/adlc:add-milestone` | Create one ordered checkpoint in a Linear project (name, optional target date, phase-level description) after a confirm gate | ✅ implemented |
@@ -164,7 +164,7 @@ adlc/
     ├── execute/             # lifecycle: plan → branch/worktree → committed code
     ├── pr/                  # lifecycle: validate → branch → commit → PR → post-merge poller
     ├── next/                # the workflow bridge: stage → stage hand-off
-    ├── initiative/          # planning layer: strategic goal → paste-ready initiative draft
+    ├── initiative/          # planning layer: strategic goal → created Linear initiative
     ├── project/             # planning layer: shippable chunk → PRD as the project description
     ├── breakdown-projects/  # planning layer: initiative → attached shell projects (PRDs pending)
     ├── add-milestone/       # planning layer: one ordered checkpoint in a project
