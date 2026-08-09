@@ -27,13 +27,18 @@ the downstream breakdown stage.
 1. **Detect the mode and anchor to an initiative.**
    - **`projectRef` given (retrofit):** call `readProject(projectRef)` per
      `reference/pm-seam.md` and treat the existing description as input to the
-     dialogue. Check its initiative membership: if unattached, call
+     dialogue, and the returned card fields (`summary`, `state`, `targetDate`)
+     as the draft's defaults — a shell's breakdown-set metadata is inherited,
+     never re-derived. Check its initiative membership: if unattached, call
      `listInitiatives()` and prompt the user to link one (they may decline);
-     if attached, proceed.
+     if attached, call `readInitiative` and carry its outcome statement,
+     success criteria, and resources into the dialogue as context — same as
+     create mode.
    - **No `projectRef` (create):** open the dialogue by asking which
      initiative this project serves, offering the results of
      `listInitiatives()`. If one is named, call `readInitiative` and carry its
-     outcome statement and success criteria into the dialogue as context, and
+     outcome statement, success criteria, and resources into the dialogue as
+     context, and
      attach the project to it at creation. If none, disregard and proceed
      unattached.
    - **No PM configured** (no `pm` block with `"provider": "linear"` in
@@ -46,21 +51,31 @@ the downstream breakdown stage.
    `/adlc:initiative`; if it is issue-sized (one agent could spec → plan → PR
    it), recommend `/adlc:brainstorm`. The gate is soft — recommend and offer
    to stop, but the user may override and continue.
-3. **Run the PRD dialogue.** One question at a time, per the same dialogue
+3. **Run the PRD dialogue.** When step 1 surfaced upstream material — the
+   initiative's description, or resources at either level — digest it first:
+   read Linear document content through the seam, fetch external URLs
+   best-effort (an unfetchable link is listed as known context, never an
+   error), and open the dialogue by presenting the ingredients that material
+   already answers for confirmation rather than asking them open-ended. Then
+   proceed one question at a time, per the same dialogue
    discipline as `/adlc:brainstorm`: clarify, never invent scope the user
    hasn't stated. Target the ingredients of the format in
    [`template.md`](template.md) — problem, requirements, user flows,
-   out-of-scope, success criteria — until each clears the template's bar.
+   out-of-scope, success criteria — until each clears the template's bar;
+   with no upstream material, the full question set runs exactly as before.
    Stop there: no solution design, no issue or milestone breakdown.
 4. **Draft against the template.** Render the ingredients into the
    [`template.md`](template.md) format — the Name, the PRD body, and the card
-   fields (`state`, `targetDate`, `summary`, `resources`) — and present the draft
+   fields (`state`, `targetDate`, `summary`, `resources`), defaulting each
+   field to its existing value from step 1 on a retrofit — and present the draft
    for the user's approval. Iterate until approved. A worked example lives at
    [`example.md`](example.md). Never touch the PM or write a file before this
    approval.
 5. **Deliver the approved PRD.**
    - **Linear configured:** call `saveProject` per `reference/pm-seam.md`,
-     passing the drafted card fields alongside the PRD — creating the project
+     passing the drafted card fields alongside the PRD — all of them on a
+     create; on a retrofit only the fields the dialogue actually changed, so
+     breakdown-set metadata is never regressed — creating the project
      (with the initiative attach from step 1) or
      retrofitting the existing one's description. Hold the returned
      `projectRef` in session context only — no pointer file. If the user
