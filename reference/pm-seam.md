@@ -63,14 +63,21 @@ planning tier (projects, milestones, and initiatives). Each is documented below 
 signature and semantics; the concrete Linear MCP actions are tabulated under
 [Provider Mapping](#provider-mapping).
 
-### `createTask(title, brainstormMarkdown) → taskRef`
+### `createTask(taskRef?, title, brainstormMarkdown, project?, milestone?, labels?, status?) → taskRef`
 
-Create-or-retrofit. With no existing card: creates a new issue with the given
-title, status `Backlog`, and description seeded with the brainstorm artifact — the
+Create-or-retrofit. With no `taskRef`: creates a new issue with the given
+title, status `Backlog` (or the given `status`), and description seeded with the
+brainstorm artifact — the
 brief 1–2 sentence preamble plus its collapsed `>>> ### Notes` block (see
-[Card Data Model](#card-data-model)). With an existing card (the caller passes
-the card's `taskRef` in): replaces the description with that same layout, carrying
-the old description's content into the Notes dropdown so nothing is lost. Returns
+[Card Data Model](#card-data-model)). With a `taskRef` (an existing card):
+replaces the description with that same layout, carrying
+the old description's content into the Notes dropdown so nothing is lost, and
+updates any metadata fields given. The optional metadata is the issue's card
+layer, per the tier's template (`skills/issue/template.md`): `project` (the
+parent project — the standard path; an unattached issue is the exception),
+`milestone` (a checkpoint within that `project` — never passed without it),
+and `labels` (applied under the mapping's append-before-write rule: on a
+retrofit the existing set is read and appended to, never replaced). Returns
 the `taskRef` (the issue identifier/URL) for the caller to hold in session context.
 
 ### `writeSection(taskRef, sectionName, markdown)`
@@ -483,7 +490,7 @@ Config shape (all values verified live at init):
 
 | Operation | Linear MCP action(s) |
 |---|---|
-| `createTask` | create issue, or read issue → update issue description |
+| `createTask` | create issue (`project`, `milestone`, `labels`, `state` params carry the metadata), or read issue → update issue description/fields — on update, `labels` replaces the full set, so read-and-append first |
 | `writeSection` | update issue description |
 | `readTask` | read issue |
 | `tickPhase` | update description checkbox |
