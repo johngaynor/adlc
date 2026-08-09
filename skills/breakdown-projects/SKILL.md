@@ -19,8 +19,7 @@ the PM through the seam's planning-tier operations only.
 - `initiativeRef` (optional) — the initiative's name or slug, threaded in when
   invoked from `/adlc:initiative`'s closing hand-off. When standalone and
   omitted, resolve it via `listInitiatives()` per `reference/pm-seam.md` and
-  ask the user which initiative to break down (or for the exact name, when the
-  initiative is too new to be listed).
+  ask the user which initiative to break down.
 
 ## Workflow
 
