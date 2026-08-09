@@ -16,7 +16,7 @@ state: <Backlog | Planned | In Progress | Paused | Completed | Canceled>
 targetDate: <YYYY-MM-DD>
 summary: <1–2 sentences, max 255 chars — what ships and the gap it closes>
 initiative: <name of the initiative this project serves, if any>
-links:
+resources:
   - <URL to other relevant context — e.g. the design file with the UI flows>
 ---
 
@@ -61,7 +61,7 @@ fields — **never pasted** into the description. The project's team comes from
 | `targetDate` | `targetDate` | ISO date |
 | `summary` | `summary` | the project card's short summary; max 255 chars |
 | `initiative` | — | not a scalar field: attached via the project's initiative fields (`addInitiatives` on create, `setInitiatives` on retrofit) |
-| `links` | `links` | external link attachments, each `{url, title}`; material too heavy for a link becomes a project document (`attachProjectDoc`) |
+| `resources` | — | not a scalar field: each entry becomes an external link attachment (`links`, `{url, title}`); material too heavy for a link becomes a project document (`attachProjectDoc`) |
 | `# <Name>` H1 | `name` | the project's name |
 | Everything below the H1 | `description` | the PRD — markdown, Linear renders it natively |
 

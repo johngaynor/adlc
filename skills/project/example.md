@@ -3,7 +3,7 @@ state: Planned
 targetDate: 2026-04-01
 summary: Athletes get a chat surface that answers questions about their own daily metrics — the first conversational way to explore data that today only lives in fixed dashboards.
 initiative: Athlete can ask the app questions about their own data
-links:
+resources:
   - https://www.figma.com/physiq/daily-metrics-chatbot-flows
 ---
 

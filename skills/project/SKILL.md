@@ -54,7 +54,7 @@ the downstream breakdown stage.
    Stop there: no solution design, no issue or milestone breakdown.
 4. **Draft against the template.** Render the ingredients into the
    [`template.md`](template.md) format — the Name, the PRD body, and the card
-   fields (`state`, `targetDate`, `summary`, `links`) — and present the draft
+   fields (`state`, `targetDate`, `summary`, `resources`) — and present the draft
    for the user's approval. Iterate until approved. A worked example lives at
    [`example.md`](example.md). Never touch the PM or write a file before this
    approval.
