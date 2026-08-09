@@ -1,20 +1,27 @@
-# PRD template
+# Project template
 
-The standardized format for every PRD `/adlc:project` produces. The skill fills
-this skeleton from the dialogue; it never invents sections beyond these.
+The standardized format for every project `/adlc:project` produces, and the
+file shape of the local mirror at `.ai/product/projects/<kebab-slug>.md`.
+The skill fills this skeleton from the dialogue; it never invents sections
+beyond these. A filled copy carries everything the real Linear project
+needs — no information gap between the local file and the Linear entity; the
+body below the H1 is the **PRD**. A worked example lives at
+[`example.md`](example.md).
 
-## Name
+## File skeleton
 
-The shippable chunk, named by its deliverable — short and concrete:
+````markdown
+---
+state: <Backlog | Planned | In Progress | Paused | Completed | Canceled>
+targetDate: <YYYY-MM-DD>
+summary: <1–2 sentences, max 255 chars — what ships and the gap it closes>
+initiative: <name of the initiative this project serves, if any>
+resources:
+  - <URL to other relevant context — e.g. the design file with the UI flows>
+---
 
-- ✅ `Weekly check-in flow`, `Coach dashboard`, `Offline logging`
-- ❌ `Q3 improvements`, `Misc fixes`, `Training` (a domain that never
-  completes is a label, not a project — see `reference/pm-seam.md`
-  § Hierarchy)
+# <Name — the shippable chunk, named by its deliverable>
 
-## Description (the PRD)
-
-```markdown
 > <One-sentence outcome — what ships when this project is done.>
 
 ## Problem
@@ -38,10 +45,34 @@ The shippable chunk, named by its deliverable — short and concrete:
 - <Observable check #1 — something you could verify true or false>
 - <Observable check #2>
 - <…>
-```
+````
 
-Rules:
+## Linear mapping
 
+The frontmatter keys use Linear's own field names (the MCP `save_project`
+action, per `reference/pm-seam.md` § Provider Mapping), so a filled copy maps
+onto the real project with no translation. Frontmatter values are project
+fields — **never pasted** into the description. The project's team comes from
+`.adlc/config.json`, never the template:
+
+| Template part | Linear field | Notes |
+|---|---|---|
+| `state` | `state` | `Backlog`, `Planned`, `In Progress`, `Paused`, `Completed`, `Canceled` by default — project statuses are workspace-configurable; a renamed state maps by position |
+| `targetDate` | `targetDate` | ISO date |
+| `summary` | `summary` | the project card's short summary; max 255 chars |
+| `initiative` | — | not a scalar field: attached via the project's initiative fields (`addInitiatives` on create, `setInitiatives` on retrofit) |
+| `resources` | — | not a scalar field: each entry becomes an external link attachment (`links`, `{url, title}`); material too heavy for a link becomes a project document (`attachProjectDoc`) |
+| `# <Name>` H1 | `name` | the project's name |
+| Everything below the H1 | `description` | the PRD — markdown, Linear renders it natively |
+
+## Rules
+
+- **Name** is the shippable chunk, named by its deliverable — short and
+  concrete:
+  - ✅ `Weekly check-in flow`, `Coach dashboard`, `Offline logging`
+  - ❌ `Q3 improvements`, `Misc fixes`, `Training` (a domain that never
+    completes is a label, not a project — see `reference/pm-seam.md`
+    § Hierarchy)
 - The blockquote opener is the glanceable one-liner — the same convention as an
   adlc card's preamble, at the project level.
 - **Product-level only.** No solution design, no phase breakdown, no issue

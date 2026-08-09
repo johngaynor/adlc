@@ -53,12 +53,15 @@ the downstream breakdown stage.
    out-of-scope, success criteria — until each clears the template's bar.
    Stop there: no solution design, no issue or milestone breakdown.
 4. **Draft against the template.** Render the ingredients into the
-   [`template.md`](template.md) format — Name plus templated Description — and
-   present the draft for the user's approval. Iterate until approved. Never
-   touch the PM or write a file before this approval.
+   [`template.md`](template.md) format — the Name, the PRD body, and the card
+   fields (`state`, `targetDate`, `summary`, `resources`) — and present the draft
+   for the user's approval. Iterate until approved. A worked example lives at
+   [`example.md`](example.md). Never touch the PM or write a file before this
+   approval.
 5. **Deliver the approved PRD.**
-   - **Linear configured:** call `saveProject` per `reference/pm-seam.md` —
-     creating the project (with the initiative attach from step 1) or
+   - **Linear configured:** call `saveProject` per `reference/pm-seam.md`,
+     passing the drafted card fields alongside the PRD — creating the project
+     (with the initiative attach from step 1) or
      retrofitting the existing one's description. Hold the returned
      `projectRef` in session context only — no pointer file. If the user
      supplied supporting material too heavy for the description, attach it via
