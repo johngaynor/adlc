@@ -87,8 +87,9 @@ every later stage parses to find the task. Parallel tasks never collide.
 milestone → issue, delineated in `reference/pm-seam.md` § Hierarchy.
 `/adlc:initiative` drafts the strategic goal; `/adlc:project` creates (or
 retrofits) the Linear project one level down, writing the **PRD** as its
-description and anchoring it to its initiative. Breaking a PRD down into
-issues and milestones is the next stage of that top-down flow (not yet
+description and anchoring it to its initiative; `/adlc:breakdown-project`
+derives the PRD's milestone phase skeleton. Breaking the PRD down into issues
+filed into those phases is the next stage of that top-down flow (not yet
 implemented).
 
 > **Requires: Linear.** `/adlc:brainstorm` through `/adlc:execute` need Linear
@@ -116,6 +117,7 @@ implemented).
 | `/adlc:project` | Define a shippable chunk and write its PRD as the Linear project's description (create or retrofit, initiative-anchored); with no PM configured, writes it to `.ai/product/projects/` | ✅ implemented |
 | `/adlc:breakdown-initiative` | Enumerate an initiative's contributing chunks and create them as initiative-attached shell projects — card metadata only, description "PRD pending"; with no PM configured, writes template-shaped stubs to `.ai/product/projects/` | ✅ implemented |
 | `/adlc:milestone` | Define an ordered checkpoint in a project and create (or retrofit) the templated Linear milestone after a confirm gate; with no PM configured, writes it to `.ai/product/milestones/` | ✅ implemented |
+| `/adlc:breakdown-project` | Derive a project PRD's ordered phase skeleton and create the milestones after one batch approval; with no PM configured, writes template-shaped stubs to `.ai/product/milestones/` | ✅ implemented |
 
 ## Project skills — extending the harness
 
@@ -168,6 +170,7 @@ adlc/
     ├── project/             # planning layer: shippable chunk → PRD as the project description
     ├── breakdown-initiative/  # planning layer: initiative → attached shell projects (PRDs pending)
     ├── milestone/           # planning layer: one ordered checkpoint → templated milestone in a project
+    ├── breakdown-project/   # planning layer: project PRD → ordered milestone phase skeleton
     ├── add-lesson/          # self-improvement: correction → lesson
     ├── add-skill/           # self-improvement: lesson/workflow → project skill
     ├── cleanup/             # utility: sweep merged worktrees, branches, and stale cards

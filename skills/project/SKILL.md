@@ -85,9 +85,17 @@ the downstream breakdown stage.
      `.ai/product/projects/<kebab-slug>.md` (slug derived from the Name),
      creating directories as needed, and report the path. This is the only
      file write this skill makes.
-6. **Point downstream.** Report the project URL (or file path) and close by
-   noting the next step: breaking the PRD down into issues and milestones —
-   the breakdown stage, which consumes this PRD as its input.
+6. **Hand off.** Report the project URL (or file path), then present the next
+   step as a prompt (use the AskUserQuestion tool; fall back to a plain-text
+   question if unavailable):
+   - **Breakdown into milestones** — invoke
+     [`/adlc:breakdown-project`](../breakdown-project/SKILL.md), threading the
+     `projectRef` from step 5 (or the fallback file's path), to derive the
+     PRD's phase skeleton. Its own no-PM fallback covers the draft-only path,
+     so this option is available in both modes.
+   - **Stop here** — end cleanly, noting what remains downstream: milestones
+     via `/adlc:breakdown-project`, then issues via the issue-breakdown
+     stage, which consumes this PRD as its input.
 
 ## Boundaries
 
