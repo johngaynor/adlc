@@ -43,8 +43,7 @@ The shippable chunk, named by its deliverable — short and concrete:
 Rules:
 
 - The blockquote opener is the glanceable one-liner — the same convention as an
-  adlc card's preamble and an initiative's outcome statement, at the project
-  level.
+  adlc card's preamble, at the project level.
 - **Product-level only.** No solution design, no phase breakdown, no issue
   list — engineering lives on the project's issues (their `# Specification` /
   `# Technical plan` blocks), and phasing becomes milestones at the breakdown

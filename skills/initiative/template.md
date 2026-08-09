@@ -20,17 +20,31 @@ documents:
 
 # <Name — outcome-phrased success statement>
 
-> <One-sentence outcome statement — what is true when this initiative is complete.>
+## Deadline
 
-## Why now
-
-<The motivation: what hurts today, what this unlocks, why this beats waiting.>
+<What drives the date — an external commitment or an aspirational pacing
+target — and what happens if it's missed: hard means scope gets cut to hold
+the date, soft means the date moves. `No deadline.` when no date is set.>
 
 ## Success criteria
 
 - <Observable check #1 — something you could verify true or false>
 - <Observable check #2>
 - <…>
+
+## Business Impact
+
+- **Revenue:** <new driver / protector of existing / neutral — and the mechanism>
+- **Expenses:** <ongoing cost to serve once shipped, or "None beyond existing infra">
+- **Positioning:** <differentiator / table stakes / category expansion — incl. brand or liability exposure>
+- **Optionality:** <what future work this enables or forecloses, or "None">
+
+## User Impact
+
+- **Workflow disruption:** <none/greenfield → high/replacement — incl. opt-in vs. forced>
+- **Blast radius:** <segments touched, share of base, frequency>
+- **User effort:** <what users must newly do, or "None — value is passive">
+- **Data impact:** <migration / reinterpretation / new collection, or "None">
 ````
 
 ## Linear mapping
@@ -56,10 +70,19 @@ fields — **never pasted** into the description:
   - ✅ "Athlete can ask the app questions about their own data"
   - ✅ "My coach can run my prep entirely through the app"
   - ❌ "Improve coach features", "Work on data quality"
-- The blockquote opener is the glanceable one-liner — the same convention as an
-  adlc card's preamble, one level up.
+- **Deadline is always present.** It elaborates `targetDate` — what drives the
+  date and the miss consequence, ending in a hardness verdict — never restating
+  the bare date. With no date set, the section is the literal line
+  `No deadline.`, so absence is a stated fact, not an omission.
 - Success criteria are observable checks, not vibes — they are what initiative
   health updates report against, and what makes "is this done?" answerable.
+- **Impact axes are fixed.** Business Impact is always Revenue, Expenses,
+  Positioning, Optionality; User Impact is always Workflow disruption, Blast
+  radius, User effort, Data impact — axes are never invented or omitted, and an
+  axis with nothing to say states its none-case ("None — value is passive"),
+  never disappears.
+- Each impact bullet is its bolded label, a quick good/bad/neutral verdict, and
+  a one-sentence specific — the section stays glanceable, never paragraphs.
 - **No Contributing-projects section.** Linear renders attached projects
   natively on the initiative; enumerating chunks belongs to the downstream PRD
   stage, not here.
