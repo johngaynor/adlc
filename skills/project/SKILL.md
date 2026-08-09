@@ -61,7 +61,9 @@ the downstream breakdown stage.
    discipline as `/adlc:brainstorm`: clarify, never invent scope the user
    hasn't stated. Target the ingredients of the format in
    [`template.md`](template.md) — problem, requirements, user flows,
-   out-of-scope, success criteria — until each clears the template's bar;
+   out-of-scope, success criteria, delivery (the mode, its branch in
+   feature-branch mode, any user testing period) — until each clears the
+   template's bar;
    with no upstream material, the full question set runs exactly as before.
    Stop there: no solution design, no issue or milestone breakdown.
 4. **Draft against the template.** Render the ingredients into the
