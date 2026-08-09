@@ -81,7 +81,7 @@ current checkout isn't on the task branch, `cd` into that worktree first.
      [`reference/pm-seam.md`](../../reference/pm-seam.md) — the issue moves to
      `Done` — and report that it did so.
    - When the PR reports `mergeable: CONFLICTING`, run the
-     [`resolve-conflict`](../resolve-conflict/SKILL.md) procedure in its
+     [`pr-resolve-conflict`](../pr-resolve-conflict/SKILL.md) procedure in its
      background mode: trivial conflicts are resolved, validated, and plain-pushed;
      anything non-trivial is reported and left untouched. `mergeable: UNKNOWN`
      means GitHub is still computing — not a conflict; check again next poll.
@@ -105,7 +105,7 @@ current checkout isn't on the task branch, `cd` into that worktree first.
      after roughly a day of polling), report and leave the card untouched.
    - The poller writes **nothing else** — no sections, no labels, no
      worktree/branch removal. Its only writes outside the `Done` status are the
-     merge-commit push made through the `resolve-conflict` procedure and the
+     merge-commit push made through the `pr-resolve-conflict` procedure and the
      validated commits and per-comment replies made through the `pr-feedback`
      procedure above.
 
@@ -131,14 +131,14 @@ current checkout isn't on the task branch, `cd` into that worktree first.
   (no PM configured, or an unmapped branch) is not an error.
 - **Never** let the poller write anything beyond the `Done` status, the
   merge-commit push made through the
-  [`resolve-conflict`](../resolve-conflict/SKILL.md) procedure, and the
+  [`pr-resolve-conflict`](../pr-resolve-conflict/SKILL.md) procedure, and the
   validated commits and per-comment replies made through the
   [`pr-feedback`](../pr-feedback/SKILL.md) procedure — no sections, no labels,
   no worktree or branch removal.
 - **Never** let the poller run two feedback dispatches concurrently — one
   `pr-feedback` run at a time; new comments queue for the next dispatch.
 - **Never** let the poller force-push or resolve a conflict outside
-  `resolve-conflict`'s triviality test — non-trivial conflicts are reported,
+  `pr-resolve-conflict`'s triviality test — non-trivial conflicts are reported,
   never guessed at.
 - **Never** let the poller arm-and-exit — an exited agent waiting to be resumed
   by a watcher or monitor is not a poller (PHY-168 proved the resume never
@@ -152,6 +152,6 @@ The PR is open, validation passed with evidence, and the URL is reported. When
 `resolveCurrentTask()` resolved an issue from the branch, its status is now
 `In Review` and the background poller is watching the PR — moving it to `Done` on
 merge, clearing trivial merge conflicts along the way via
-[`resolve-conflict`](../resolve-conflict/SKILL.md), and dispatching
+[`pr-resolve-conflict`](../pr-resolve-conflict/SKILL.md), and dispatching
 [`pr-feedback`](../pr-feedback/SKILL.md) when new review comments appear; when it didn't (no PM
 configured, or a non-task branch), the PR alone is the completed artifact.
