@@ -38,9 +38,12 @@ Five stages carry a task from a rough idea to a merged PR, each its own skill:
 brainstorm → spec → plan → execute → pr
 ```
 
-- **`/adlc:brainstorm`** — sharpen a rough idea into a crisp problem statement and
-  create (or retrofit) the task's issue: a brief 1–2 sentence description
-  with key findings in a collapsed `### Notes` block, status `Backlog`.
+- **`/adlc:brainstorm`** — sharpen a rough idea into a crisp problem statement,
+  classify which level of the hierarchy it belongs at (initiative / project /
+  milestone / issue), and land it there: an issue-sized idea becomes the task's
+  issue — a brief 1–2 sentence description with key findings in a collapsed
+  `### Notes` block, status `Backlog` — while anything bigger becomes a
+  metadata-only shell handed to its construct skill.
 - **`/adlc:spec`** — research and write the specification onto that same issue
   (`# Specification` — summary paragraph, collapsible topic sections, and a
   Risks & unknowns dropdown).
@@ -92,18 +95,19 @@ derives the PRD's milestone phase skeleton. Breaking the PRD down into issues
 filed into those phases is the next stage of that top-down flow (not yet
 implemented).
 
-> **Requires: Linear.** `/adlc:brainstorm` through `/adlc:execute` need Linear
+> **Requires: Linear.** `/adlc:brainstorm`'s issue path through `/adlc:execute` need Linear
 > connected for the target repo (via the Linear MCP), set up in `/adlc:init`'s
 > PM step and recorded in `.adlc/config.json`. Without it, `/adlc:pr`,
 > `/adlc:add-lesson`, `/adlc:initiative`, and `/adlc:project` still work
-> standalone with no PM configured.
+> standalone with no PM configured, and `/adlc:brainstorm`'s above-issue shells
+> fall back to `.ai/product/` stubs.
 
 ## Skills
 
 | Skill | What it does | Status |
 |-------|--------------|--------|
 | `/adlc:init` | Scaffold the harness into the current repo (incl. permission settings); optionally connect Linear as the PM | ✅ implemented |
-| `/adlc:brainstorm` | Sharpen an idea into the task's issue (brief description + collapsed Notes) | ✅ implemented |
+| `/adlc:brainstorm` | Sharpen an idea, classify its hierarchy level, then create the task's issue (brief description + collapsed Notes) or a metadata-only shell for its construct skill | ✅ implemented |
 | `/adlc:spec` | Research and write the task's specification into its issue (`# Specification`) | ✅ implemented |
 | `/adlc:plan` | Write the phased plan and progress checklist into the issue (`# Technical plan`, `# Progress`) | ✅ implemented |
 | `/adlc:execute` | Branch/worktree the task and work the plan phase-by-phase, ticking the issue live | ✅ implemented |
