@@ -60,8 +60,8 @@ card — the second stage of the ADLC lifecycle (`brainstorm → spec → plan �
    - **`### Test & coverage`** — what the work must prove. *Bar:*
      commitments `execute` can verify mechanically — named checks or commands,
      not intentions.
-   - **`### Risks & unknowns`** — the skeleton's final collapsible, after its
-     `---` divider. Anything that is a blocker must be surfaced here and
+   - **`### Risks & unknowns`** — the skeleton's final collapsible. Anything
+     that is a blocker must be surfaced here and
      addressed before the task moves to `/adlc:plan`.
    - **The spec/plan line** — the spec is what, why, and resolved design; the
      technical plan is sequencing and phases. A spec containing a phase

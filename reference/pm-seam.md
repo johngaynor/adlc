@@ -85,9 +85,9 @@ a stage never duplicates a block. Block boundaries per artifact (layout under
 - `Specification` / `Technical plan` / `Progress` / `Outcome` — from the `---`
   divider immediately before the block's `# <name>` heading to the divider
   immediately before the next `# <name>` heading or, if none, the end of the
-  description. A divider *inside* a block (like the one before the spec's
-  Risks & unknowns dropdown) belongs to that block — boundaries are the dividers
-  that directly precede an H1 heading.
+  description. A divider *inside* a block (like the one an older card may still
+  carry before the spec's Risks & unknowns dropdown) belongs to that block —
+  boundaries are the dividers that directly precede an H1 heading.
 
 A card still carrying legacy `## <name>` sections from before this layout is
 migrated on touch: the first stage that would write one of these blocks rewrites
@@ -242,7 +242,6 @@ Description:
   >>> ### Approach … >>>                 ← …then its three fixed collapsibles
   >>> ### Blast radius … >>>
   >>> ### Test & coverage … >>>
-  ---
   >>> ### Risks & unknowns … >>>         ← spec (blockers resolved before plan)
   ---
   # Technical plan                       ← written by plan
@@ -260,7 +259,7 @@ The canonical artifacts, exact and case-sensitive where named, are:
   spec from the card alone.
 - **`Specification`** — the `# Specification` H1 block: a small summary paragraph of
   what the spec discovered, the fixed collapsibles `### Approach`,
-  `### Blast radius`, and `### Test & coverage`, then a `---` and a collapsed
+  `### Blast radius`, and `### Test & coverage`, then a collapsed
   `>>> ### Risks & unknowns` block (see [Artifact skeletons](#artifact-skeletons)).
   Anything listed there as a blocker must be resolved before the technical plan.
 - **`Technical plan`** — the `# Technical plan` H1 block: the phased plan written by
@@ -340,8 +339,6 @@ untouched>
 <commitments execute can verify mechanically — named checks or commands>
 
 >>>
-
----
 
 >>> ### Risks & unknowns
 
