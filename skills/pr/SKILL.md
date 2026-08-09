@@ -48,8 +48,13 @@ current checkout isn't on the task branch, `cd` into that worktree first.
 5. **Commit.** Write a conventional-commits message (`type: summary`, body
    explaining *why*). If the project mandates a commit trailer (check `CLAUDE.md`
    and recent `git log`), include it.
-6. **Push & open.** Push the branch, then `gh pr create` against the default branch
-   with a body that states: **what** changed, **why**, **how it was validated**, and
+6. **Push & open.** Push the branch, then `gh pr create` with `--base` set to
+   the branch resolved per
+   [`reference/pm-seam.md`](../../reference/pm-seam.md) § Delivery
+   Resolution — the project's named feature branch when its PRD's
+   `## Delivery` says so, else the default branch (always the default branch
+   when no task resolved in step 2) — and a body that states: **what**
+   changed, **why**, **how it was validated**, and
    any follow-ups. Honor `.github/pull_request_template.md` if present. Apply the
    project's PR labels if it uses a label convention.
 7. **Report** the PR URL. If working in an isolated workspace (worktree), note
@@ -120,7 +125,10 @@ current checkout isn't on the task branch, `cd` into that worktree first.
 
 ## Boundaries
 
-- **Ask First** before force-pushing, merging, or targeting a non-default base.
+- **Ask First** before force-pushing, merging, or targeting a base branch other
+  than the one `reference/pm-seam.md` § Delivery Resolution yields — the
+  Delivery-resolved base is the PRD's standing instruction and needs no
+  prompt; any other non-default base still does.
 - **Ask First** before opening the PR when a resolved task has unchecked
   `# Progress` boxes — warn and get confirmation, never hard-block.
 - **Never** commit secrets, credentials, or tokens.

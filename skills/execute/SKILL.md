@@ -44,14 +44,23 @@ Resolve the task before anything else, in this order:
      short kebab-case slug from the issue title) to build the branch name
      `<initials>/<issue-identifier>-<slug>` exactly per
      [`reference/pm-seam.md`](../../reference/pm-seam.md).
-   - Fetch the default branch and create a dedicated worktree off it, for
+   - Resolve the **base branch** per
+     [`reference/pm-seam.md`](../../reference/pm-seam.md) § Delivery
+     Resolution — the project's named feature branch when its PRD's
+     `## Delivery` mode says so, else the repo's default branch. When a
+     resolved feature branch doesn't exist on the remote yet (this is the
+     project's first issue), create and push it from the default branch
+     first; a push rejected because another session just created it is not
+     an error — fetch and build on the remote branch.
+   - Fetch the base branch and create a dedicated worktree off it, for
      example:
      ```bash
      git fetch origin
-     git worktree add ../<repo-name>-<issue-identifier>-<slug> -b <initials>/<issue-identifier>-<slug> origin/main
+     git worktree add ../<repo-name>-<issue-identifier>-<slug> -b <initials>/<issue-identifier>-<slug> origin/<base-branch>
      ```
-     (substitute the repo's actual default branch if it isn't `main`). The
-     worktree directory is a sibling of the current checkout, never inside it.
+     (`origin/main` in the common case — a repo whose default branch is
+     `main` and a task with no feature-branch Delivery). The worktree
+     directory is a sibling of the current checkout, never inside it.
    - Move all further work in this run into that new worktree. This is what
      keeps parallel task execution isolated, and it is what lets `/adlc:pr`
      later resolve the same task by parsing the branch name.
