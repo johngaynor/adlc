@@ -1,7 +1,7 @@
 # The PM Seam
 
 Every ADLC lifecycle skill (`brainstorm`, `spec`, `plan`, `execute`, `pr`) and
-planning-layer skill (`initiative`, `project`, `add-milestone`)
+planning-layer skill (`initiative`, `project`, `milestone`)
 talks to the project-management system through this seam and nothing else — no skill
 calls the PM ad hoc. The seam has exactly one implementation — **Linear**
 (`"provider": "linear"`), connected per repo at `/adlc:init` and recorded as
@@ -177,21 +177,23 @@ Creates a document on the project. Used only for supporting material too heavy
 for the description — the PRD itself stays in the description per
 `saveProject`.
 
-### `createMilestone(projectRef, name, targetDate?, description?) → milestoneRef`
+### `saveMilestone(projectRef, milestoneRef?, name, targetDate?, description?) → milestoneRef`
 
-Creates a milestone — an ordered checkpoint per [Hierarchy](#hierarchy) — in the
-given project, with an optional target date and an optional phase-level
-description. Create-only: it never updates an existing milestone, and callers
-pre-flight with `listMilestones` so a same-name hit becomes a question, not a
-silent overwrite. The new milestone lands at the provider's default position
-(the end of the checkpoint order); the seam exposes no reordering. Returns the
-`milestoneRef` (milestone ID) — the human-facing URL is constructed per
-[Provider Mapping](#provider-mapping).
+Create-or-retrofit, mirroring `saveProject` one level down the
+[Hierarchy](#hierarchy). With no `milestoneRef`: creates a milestone — an
+ordered checkpoint per [Hierarchy](#hierarchy) — in the given project, with an
+optional target date and an optional phase-level description; the new milestone
+lands at the provider's default position (the end of the checkpoint order — the
+seam exposes no reordering). With a `milestoneRef`: updates that milestone's
+fields in place. Callers pre-flight with `listMilestones` so a same-name hit
+becomes a question — retrofit it, or rename — never an accidental duplicate.
+Returns the `milestoneRef` (milestone ID) — the human-facing URL is constructed
+per [Provider Mapping](#provider-mapping).
 
 ### `listMilestones(projectRef) → [{ milestoneRef, name, targetDate, description }]`
 
 Lists the project's milestones in checkpoint order — the pre-flight for
-`createMilestone` (same-name dedupe, and showing where a new checkpoint would
+`saveMilestone` (same-name dedupe, and showing where a new checkpoint would
 land) and the lookup for anything that files issues into milestones.
 
 ### `saveInitiative(initiativeRef?, name, description, summary?, targetDate?, status?) → initiativeRef`
@@ -496,7 +498,7 @@ Config shape (all values verified live at init):
 | `saveProject` | create project (team from config), or update project fields/description; initiative attach via the project's initiative fields — **never pass the update `id` parameter on create**: it accepts a project *name*, so an accidental pass turns create into a silent update |
 | `readProject` | get project with resources included (documents, links, attachments); document content on demand via get document |
 | `attachProjectDoc` | create project document |
-| `createMilestone` | create milestone — **never pass the update `id` parameter**: it accepts a milestone *name*, so an accidental pass turns create into a silent update of an existing milestone |
+| `saveMilestone` | create milestone, or update milestone fields — **never pass the update `id` parameter on create**: it accepts a milestone *name*, so an accidental pass turns create into a silent update; on retrofit pass the milestone **ID**, never its name |
 | `listMilestones` | list project milestones |
 | `saveInitiative` | create initiative, or update initiative fields/description — **never pass the update `id` parameter on create**: it accepts an initiative *name*, so an accidental pass turns create into a silent update |
 | `listInitiatives` | list initiatives |
