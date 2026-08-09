@@ -29,14 +29,21 @@ with `/adlc:project`.
    This is a sizing judgment only — do not enumerate the chunks. If the answer
    is single-chunk, recommend a plain project instead and offer to stop; the
    user may override and continue. The gate is soft — never refuse.
-3. **Sharpen the three ingredients**, in whatever order the conversation
-   naturally surfaces them, until each clears its bar:
-   - **Outcome statement** — phrased as a state of the world, not an activity
-     ("my coach can run my prep entirely through the app", not "improve coach
-     features").
-   - **Why now** — what hurts today, what this unlocks, why this beats waiting.
+3. **Sharpen the template's sections**, in whatever order the conversation
+   naturally surfaces them, until each clears its bar in
+   [`template.md`](template.md):
+   - **Name + `summary`** — the Name phrased as a state of the world, not an
+     activity ("my coach can run my prep entirely through the app", not
+     "improve coach features"); the `summary` giving the current state and a
+     brief justification for change.
+   - **Deadline** — is there a real date? If so, what drives it and what
+     happens on a miss (hard or soft); if not, the section is `No deadline.`
    - **Success criteria** — observable checks someone could verify true or
      false; not vibes.
+   - **Business Impact and User Impact** — draft both four-axis blocks from
+     what the dialogue has already surfaced and present them for correction,
+     using the template's per-axis bars as the rubric; ask directly only about
+     axes the conversation can't answer, never as eight serial questions.
 
    Stop there: no project breakdown, no solution design — those belong to the
    downstream stages.
