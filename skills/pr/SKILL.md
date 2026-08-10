@@ -84,7 +84,11 @@ current checkout isn't on the task branch, `cd` into that worktree first.
      checks): `gh pr view <pr-url> --json state,mergedAt,mergeable,mergeStateStatus`.
    - When the PR reports merged, call `closeTask(taskRef)` per
      [`reference/pm-seam.md`](../../reference/pm-seam.md) — the issue moves to
-     `Done` — and report that it did so.
+     `Done` — and report that it did so. Then call `readRelations(taskRef)`
+     per the seam's § Dependencies and name which issues the merge just
+     unblocked — those this task blocks that now have zero open blockers
+     (none blocked is a fine report). Read-and-report only, once per merge —
+     no relation is written and the per-poll work bound is untouched.
    - When the PR reports `mergeable: CONFLICTING`, run the
      [`pr-resolve-conflict`](../pr-resolve-conflict/SKILL.md) procedure in its
      background mode: trivial conflicts are resolved, validated, and plain-pushed;
