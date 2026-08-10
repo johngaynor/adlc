@@ -62,10 +62,11 @@ resolvable at runtime), render and write:
 - **`.gitignore`** — ensure a `.worktrees/` entry exists (append to the existing
   file, or create it), so fallback worktrees (METHODOLOGY.md idea 5) are never
   committed.
-- **Project skills scaffold** — TBD(project-skills): the convention for a repo's
-  own agent skills (canonical home, discovery wiring, docs pointer) is parked
-  while it is redesigned. Init scaffolds nothing for it — do not create skill
-  directories, symlinks, or pointer sections.
+- **Project skills scaffold** — the canonical home for a repo's own agent
+  skills is `<scope>/.ai/skills/` (`reference/ai-framework.md` § skills/), but
+  its scaffolding and discovery wiring land with the extensibility milestones.
+  Init scaffolds nothing for it yet — do not create skill directories,
+  symlinks, or pointer sections.
 
 ### 5. Connect a PM (optional)
 
@@ -194,7 +195,7 @@ Summarize what you created and tell the user the immediate next moves:
 `CLAUDE.md`, `.claude/lessons.md`, and a `.worktrees/` gitignore
 entry exist, the Task Router and Validation Commands reflect this specific
 project, and you've told the user what to review. (Project-skills scaffolding
-is parked — TBD(project-skills) — and intentionally absent.) Permissions
+lands with the extensibility milestones and is intentionally absent.) Permissions
 are scaffolded: `.claude/settings.json` carries the git/gh allowlist (or the
 user declined), `settings.local.json` carries grants for the MCP servers that
 were actually detected, and `.gitignore` covers `.claude/settings.local.json`.
