@@ -116,7 +116,7 @@ into issues filed into those phases is the next stage of that top-down flow
 | `/adlc:execute` | Branch/worktree the task and work the plan phase-by-phase, ticking the issue live | ✅ implemented |
 | `/adlc:pr` | Validate, branch, commit, and open a PR; advances a resolved task to `In Review` and spawns the post-merge poller that closes it | ✅ implemented |
 | `/adlc:add-lesson` | Capture a correction as a durable lesson | ✅ implemented |
-| `/adlc:add-skill` | Author a project skill (home TBD(project-skills) — asks where to write); graduates skill-sized lessons | ✅ implemented |
+| `/adlc:add-skill` | Author a project skill (canonical home `<scope>/.ai/skills/` per `reference/ai-framework.md`; asks where to write until discovery wiring lands) — graduates skill-sized lessons | ✅ implemented |
 | `/adlc:cleanup` | Sweep merged task worktrees (and their branches) and move merged-PR issues to `Done` | ✅ implemented |
 | `/adlc:pr-resolve-conflict` | Resolve a PR's trivial merge conflicts (merge-from-main, validated, plain push); escalate anything non-trivial | ✅ implemented |
 | `/adlc:pr-feedback` | Address every in-scope human comment on a PR — implement with validated plain-pushed commits, or reply with merits-based pushback; poller-dispatched or standalone | ✅ implemented |
@@ -131,8 +131,9 @@ into issues filed into those phases is the next stage of that top-down flow
 ## Project skills — extending the harness
 
 A harnessed repo can ship its *own* agent skills alongside the plugin's, in the
-open agent-skills format. **TBD(project-skills):** the convention for where
-they live and how they're discovered is parked while it is redesigned —
+open agent-skills format. Their canonical home is `<scope>/.ai/skills/`,
+pinned in [`reference/ai-framework.md`](reference/ai-framework.md); the
+discovery wiring lands with the extensibility milestones, so for now
 `/adlc:init` scaffolds nothing for it and `/adlc:add-skill` asks where to
 write. See METHODOLOGY.md § "Extending the harness with project skills".
 

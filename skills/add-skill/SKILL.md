@@ -1,6 +1,6 @@
 ---
 name: add-skill
-description: Use when a repo-specific workflow deserves to become a project skill — the user says "make this a skill", "add a skill for this", or a lessons.md entry has grown into a whole multi-step workflow. Note — the canonical project-skills home is TBD(project-skills); this skill asks the user where to write before authoring.
+description: Use when a repo-specific workflow deserves to become a project skill — the user says "make this a skill", "add a skill for this", or a lessons.md entry has grown into a whole multi-step workflow. Note — the canonical home is `<scope>/.ai/skills/` per reference/ai-framework.md, but discovery wiring is not yet scaffolded; this skill asks the user where to write before authoring.
 ---
 
 # Add a project skill
@@ -12,10 +12,11 @@ self-improvement ladder (see [`METHODOLOGY.md`](../../METHODOLOGY.md)
 captures corrections; this skill graduates the ones that turn out to be whole
 workflows.
 
-> **TBD(project-skills):** the canonical home for a repo's own skills (path,
-> discovery wiring, docs pointer) is parked while it is redesigned. Until it is
-> re-established, this skill must ask the user where to write the skill file
-> before authoring anything — never assume a location.
+> The canonical home for a repo's own skills is `<scope>/.ai/skills/`, pinned
+> in [`reference/ai-framework.md`](../../reference/ai-framework.md) § skills/.
+> Its discovery wiring is not yet scaffolded, so this skill still asks the
+> user where to write the skill file before authoring anything — suggest the
+> canonical home, never assume a location.
 
 ## Arguments
 
@@ -35,10 +36,11 @@ workflows.
    definition of done. If the candidate is a one-line rule or a single fact, say
    so and stop — it belongs in `.claude/lessons.md` (via `/adlc:add-lesson`) or
    under a `CLAUDE.md` boundary heading, not here.
-3. **Resolve the target directory.** TBD(project-skills): there is no canonical
-   home yet. Tell the user the convention is parked and ask where this repo
-   keeps (or should keep) its project skills; write only where they say. If
-   they have no preference, stop here rather than inventing a location.
+3. **Resolve the target directory.** Tell the user the canonical home is
+   `<scope>/.ai/skills/` (per `reference/ai-framework.md` § skills/) but its
+   discovery wiring is not yet scaffolded, and ask where this repo keeps (or
+   should keep) its project skills; write only where they say. If they have
+   no preference, stop here rather than inventing a location.
 4. **Check for duplicates.** Read every existing `<target>/*/SKILL.md` in the
    directory the user named. If one already covers this ground, **update** it
    rather than adding a near-duplicate — and skip to step 8.
@@ -65,13 +67,14 @@ workflows.
 8. **Verify and hand off.** Confirm the frontmatter parses (valid YAML, `name`
    matches the directory) and no `{{…}}` placeholders remain. Whether Claude
    Code will discover the skill depends on where the user chose to put it —
-   say so plainly (TBD(project-skills): there is no scaffolded discovery
-   wiring). Suggest committing it — project skills are shared with the team.
+   say so plainly (discovery wiring for the canonical home is not yet
+   scaffolded — see `reference/ai-framework.md` § skills/). Suggest committing it — project skills are shared with the team.
 
 ## Boundaries
 
 - **Never** write a skill file without the user having named the target
-  directory — the canonical home is TBD(project-skills), not assumed.
+  directory — the canonical home has no discovery wiring yet, so the
+  location is the user's call, not assumed.
 - **Never** overwrite or restructure an existing repo skill without explicit
   confirmation — update it in place, and show what changed.
 - **Never** record secrets, credentials, or machine-specific paths in a skill.
@@ -85,4 +88,4 @@ workflows.
 A valid `<target>/<name>/SKILL.md` exists at the user-chosen location
 (frontmatter parses, no unfilled placeholders), any graduated lesson points at
 it with its title intact, and the user knows discovery wiring is not scaffolded
-(TBD(project-skills)) and the file should be committed.
+and the file should be committed.

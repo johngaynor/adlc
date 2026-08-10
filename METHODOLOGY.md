@@ -143,10 +143,11 @@ by consuming repos. A repo can add its *own* skills — committed, team-shared
 workflows in the open agent-skills format (YAML frontmatter with `name` and a
 trigger-style `description`, then an imperative body).
 
-**TBD(project-skills):** the convention for where those skills live and how
-harnesses discover them (canonical home, discovery wiring, docs pointer,
-ignore rules) is parked while it is redesigned. Until then, `/adlc:init`
-scaffolds nothing for it and `/adlc:add-skill` asks the user where to write.
+The canonical home for those skills is `<scope>/.ai/skills/`, pinned in
+`reference/ai-framework.md` § skills/. The discovery wiring (harness
+pointers, docs pointer, ignore rules) lands with the extensibility
+milestones; until then, `/adlc:init` scaffolds nothing for it and
+`/adlc:add-skill` asks the user where to write.
 
 ---
 

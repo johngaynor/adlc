@@ -99,5 +99,6 @@ Lessons climb a ladder as they mature: **correction → lesson → rule → skil
 recurring lesson graduates into a rule in this file; a lesson that describes a whole
 repeatable workflow graduates into a project skill — the `/adlc:add-skill` skill
 drives that.
-<!-- TBD(project-skills): where project skills live and how they're discovered is
-parked while the convention is redesigned; /adlc:add-skill asks where to write. -->
+<!-- Project skills' canonical home is <scope>/.ai/skills/ (reference/ai-framework.md
+§ skills/); discovery wiring lands with the extensibility milestones, so
+/adlc:add-skill asks where to write until then. -->
