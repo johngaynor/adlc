@@ -196,6 +196,45 @@ still apply to files it also covers (additive layering, per
 ```
 ````
 
+### lessons.md
+
+The scope's lessons loop. The file shape and entry format are pinned by
+[`templates/lessons.md.template`](../templates/lessons.md.template) — the
+same header and Context / Problem / Rule / Applies-to entry structure,
+verbatim; this contract adds only the scoping rule: an entry lands in the
+nearest scope that contains everything its **Applies to** names. The root
+`.claude/lessons.md` that `/adlc:init` scaffolds is the repo-wide ladder
+described in the root `CLAUDE.md`; a scope's `lessons.md` is the same ladder
+running closer to the code.
+
+### skills/
+
+Repo-authored skills that apply inside this scope — the canonical home for a
+repo's own skills is `<scope>/.ai/skills/`, and the root scope's
+`.ai/skills/` is where repo-wide skills live. One skill per directory,
+`<skill-name>/SKILL.md`, in the open agent-skills format pinned by
+[`templates/skill.md.template`](../templates/skill.md.template) (kebab-case
+`name` matching the directory, trigger-style `description`). Harness
+discovery (for Claude Code, the `.claude/skills` symlink described in
+[`templates/project-skills-README.md.template`](../templates/project-skills-README.md.template))
+points at the root scope's `skills/`; how skills in nested scopes surface to
+a harness is wiring that lands with the lifecycle-skills milestone, not
+here.
+
+### qa/
+
+QA scenarios describing behavior this scope must keep — plain-language
+checks an agent can run against the scope's code, one scenario per file
+(`<kebab-slug>.md`). Deliberately minimal until real usage hardens it:
+
+```markdown
+# <scenario name>
+
+**Given** <the starting state>
+**When** <the action>
+**Then** <the observable outcome that must hold>
+```
+
 ### product/
 
 Product state lives in three tiers mirroring the PM hierarchy —
