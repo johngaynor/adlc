@@ -124,7 +124,8 @@ depth by being used, not by being specified. At a glance:
 - **`lessons.md`** — the scope's lessons loop, same ladder as the root file.
 - **`skills/`** — repo-authored skills that apply inside this scope.
 - **`qa/`** — QA scenarios describing behavior this scope must keep.
-- **`product/`** — product state as files, for repos without a PM configured.
+- **`product/`** — product state as files, for repos without a PM configured
+  (root scope only).
 
 ### context.md
 
@@ -237,9 +238,10 @@ checks an agent can run against the scope's code, one scenario per file
 
 Product state lives in three tiers mirroring the PM hierarchy —
 `initiatives/`, `projects/`, `milestones/` — plus `issues/`, each holding
-`<kebab-slug>.md` files. Today this member exists only at the root scope,
-written by the planning-layer skills as their no-PM fallback, and each file's
-shape is its tier's template (`skills/<tier>/template.md`).
+`<kebab-slug>.md` files. Per [Directory tree](#directory-tree) this member
+lives only in the root scope; the planning-layer skills write it as their
+no-PM fallback, and each file's shape is its tier's template
+(`skills/<tier>/template.md`).
 
 **TBD(ai-product):** the three-tier structure and its alignment with the
 no-PM fallbacks is being defined by the extensibility project's
