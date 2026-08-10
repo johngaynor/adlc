@@ -128,6 +128,74 @@ depth by being used, not by being specified. At a glance:
 - **`qa/`** — QA scenarios describing behavior this scope must keep.
 - **`product/`** — product state as files, for repos without a PM configured.
 
+### context.md
+
+Orientation for agents entering the scope: what this area is, how it hangs
+together, and the local vocabulary — the knowledge a teammate would give in a
+five-minute tour, not rules (rules are `CLAUDE.md`'s, see
+[Scopes and CLAUDE.md](#scopes-and-claudemd)) and not API docs the code
+already states.
+
+```markdown
+# <area name> — Context
+
+<2–4 sentences: what this area is and does, and how its main pieces relate.>
+
+## Landmarks
+
+- `<path>` — <why an agent would go there>
+
+## Vocabulary
+
+- **<term>** — <what it means here, where that isn't obvious>
+```
+
+Every section is optional except the H1 and its preamble. A `context.md`
+that outgrows a screenful is describing more than one area — split the
+scope.
+
+### autonomy.md
+
+Scope-local boundaries on agent independence, in the same three labels the
+root harness uses. Per [Scopes and CLAUDE.md](#scopes-and-claudemd) it can
+only narrow — tighter Ask First, additional Never; a line that grants what
+the harness forbids is invalid:
+
+```markdown
+# <area name> — Autonomy
+
+## Always
+
+- <what agents do here without being asked>
+
+## Ask First
+
+- <what needs a human decision in this scope>
+
+## Never
+
+- <what is off-limits in this scope>
+```
+
+A label with nothing to add is omitted — unlike the lifecycle's card
+artifacts, an autonomy file states only its deltas.
+
+### validation.md
+
+The commands that prove a change inside this scope, smallest first — the
+scope-local answer to the root `CLAUDE.md`'s Validation Commands. Agents run
+the smallest set that covers what they touched; an outer scope's commands
+still apply to files it also covers (additive layering, per
+[Discovery & precedence](#discovery--precedence)):
+
+````markdown
+# <area name> — Validation
+
+```bash
+<command>        # <what it proves, and when it's the right size>
+```
+````
+
 ### product/
 
 Product state lives in three tiers mirroring the PM hierarchy —
