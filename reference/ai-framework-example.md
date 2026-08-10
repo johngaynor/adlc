@@ -109,3 +109,63 @@ format; harness discovery via the root symlink):
 e.g. `product/projects/checkout-v2.md`, each file shaped by its tier's
 template. Present only when no PM is configured; acme uses Linear, so this
 directory is absent.
+
+## The nested scope: `acme/apps/web/.ai/`
+
+The storefront team keeps web-specific knowledge next to the web code. The
+nested scope holds only what differs from the root — members it omits
+(lessons, skills, qa) simply fall through to the root scope's
+(§ Discovery & precedence, additive layering):
+
+**`apps/web/.ai/context.md`** (§ context.md):
+
+```markdown
+# acme web — Context
+
+The Next.js storefront. Server components by default; client components
+only where interaction demands it, and they live next to their route.
+
+## Landmarks
+
+- `src/app/` — routes; one folder per storefront page
+- `src/components/` — web-only components; prefer these for web-only UI
+
+## Vocabulary
+
+- **listing** — here, specifically the rendered product page, including
+  web-only presentation state (gallery position, variant selection)
+```
+
+**`apps/web/.ai/autonomy.md`** (§ autonomy.md — narrowing only):
+
+```markdown
+# acme web — Autonomy
+
+## Ask First
+
+- Before adding any client component under `src/app/` — server-first is a
+  performance budget, not a preference.
+```
+
+**`apps/web/.ai/validation.md`** (§ validation.md):
+
+````markdown
+# acme web — Validation
+
+```bash
+pnpm --filter web typecheck   # cheapest web-only signal
+pnpm --filter web test        # web workspace; the pre-commit bar here
+```
+````
+
+## The conflict, resolved
+
+Both scopes define **listing** — the root as "a product page entry", the
+web scope as "the rendered product page, including web-only presentation
+state". For an agent working in `apps/web/src/app/listing/`, that is the
+same question answered differently, so **the nearest scope wins**
+(§ Discovery & precedence): *listing* means the rendered page. The root
+scope's members still apply everywhere they don't collide — its `Never
+import between apps/*` rule and its repo-wide `pnpm lint` bar govern the
+web work unchanged; layering is additive, and only the genuine collision
+resolves nearest-first.
