@@ -22,6 +22,7 @@ often matches multiple rows; all apply. Only explore blindly when no row fits.
 | Change anything about how skills talk to Linear | [`reference/pm-seam.md`](reference/pm-seam.md) owns all PM semantics (operations, statuses, labels, card layout) — change the seam first, then skills reference it |
 | Change the card layout or artifact structure | [`reference/pm-seam.md`](reference/pm-seam.md) § Card Data Model / Artifact skeletons — skills never restate structure in prose |
 | Change lifecycle vocabulary or methodology | [`METHODOLOGY.md`](METHODOLOGY.md) is the spine — Ask First; no skill redefines what the spine doesn't contain |
+| Change the `.ai/` framework — scope structure, members, discovery | [`reference/ai-framework.md`](reference/ai-framework.md) owns the contract (tree, scope model, member shapes) — change it first, then skills reference it; keep [`reference/ai-framework-example.md`](reference/ai-framework-example.md) in step |
 | Add or edit a file that init scaffolds into consuming repos | `templates/*.template` — keep placeholders in sync with `skills/init/SKILL.md` |
 | Update user-facing docs | [`README.md`](README.md) — the skills table and repo-layout tree must match the actual filesystem |
 
@@ -48,7 +49,8 @@ often matches multiple rows; all apply. Only explore blindly when no row fits.
 - Before touching many files/modules in a way no spec or task covers.
 - Before destructive or hard-to-reverse actions (deletes, migrations, force-push).
 - Before editing the contract files — `METHODOLOGY.md`, `CONVENTIONS.md`,
-  `reference/pm-seam.md` — they govern every skill in the plugin.
+  `reference/pm-seam.md`, `reference/ai-framework.md` — they govern every
+  skill in the plugin.
 
 ## Never
 
@@ -58,7 +60,8 @@ often matches multiple rows; all apply. Only explore blindly when no row fits.
 - Never edit generated files by hand.
 - Never commit directly to the main checkout — task work integrates through PRs
   from isolated workspaces.
-- Never redefine pm-seam or METHODOLOGY vocabulary inside a skill — reference it.
+- Never redefine pm-seam, METHODOLOGY, or ai-framework vocabulary inside a
+  skill — reference it.
 
 ## Validation Commands
 
