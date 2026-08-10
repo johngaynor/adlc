@@ -82,3 +82,34 @@ it.
 Work that spans multiple sibling scopes (a cross-cutting refactor touching
 `apps/web/` and `apps/api/`) honors each scope for the files inside it, plus
 their common ancestors for the whole.
+
+## Scopes and CLAUDE.md
+
+`.ai/` scopes and `CLAUDE.md` files answer different questions, and the
+framework keeps them apart:
+
+- **CLAUDE.md is the rules channel.** The root `CLAUDE.md` is the harness —
+  loaded automatically, it routes tasks and sets the boundary rules (Always /
+  Ask First / Never). Its own guidance for growing areas stands unchanged:
+  area-specific *rules* go in a nested `CLAUDE.md`, routed from the root Task
+  Router.
+- **`.ai/` is the knowledge and state channel.** A scope's members carry what
+  agents *know* and *track* about an area — orientation, lessons, validation
+  commands, product state — discovered by skills when working there, not
+  loaded as harness rules.
+- **Scopes refine; they never override.** No `.ai/` member may contradict the
+  root `CLAUDE.md`'s boundary rules. `autonomy.md` (the one member that
+  borders rule territory) can only *narrow* agent independence inside its
+  scope — tighter Ask First, additional Never — it cannot grant what the
+  harness forbids. On any conflict between a scope member and any
+  `CLAUDE.md`, the `CLAUDE.md` wins; the nearest-wins rule of
+  § Discovery & precedence orders scopes among themselves only.
+
+## Commit policy
+
+`.ai/` scopes are **committed by default**. Their whole purpose is shared,
+scoped repo knowledge — an uncommitted scope serves one machine and one
+session, so lessons don't accumulate and teammates' agents relearn the same
+corrections. A consuming repo that wants a private scratch area may ignore a
+path inside a scope via `.gitignore`, but the scope itself, and every member
+this contract defines, belongs in version control.
