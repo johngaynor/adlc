@@ -35,6 +35,10 @@ Resolve the task before anything else, in this order:
 1. **Read and gate on the precondition.** Call `readTask(taskRef)`. It must have
    both `# Technical plan` and `# Progress`. If either is missing, refuse and tell the
    user to run `/adlc:plan` first — never start coding against an unplanned task.
+   Then call `readRelations(taskRef)` per
+   [`reference/pm-seam.md`](../../reference/pm-seam.md) § Dependencies: when
+   the task has open blockers, name them and get the user's explicit go-ahead
+   before any branch or code — warn and confirm, never hard-block.
 2. **Create the branch and worktree.** This only happens once, on the first run
    for this task (see Arguments step 1 above):
    - Derive `<initials>` (the acting engineer's initials, lowercase — ask the
@@ -101,6 +105,8 @@ Resolve the task before anything else, in this order:
   the PR description as a "notable deviation" — never let it pass silently.
 - **Never** tick a phase (`tickPhase`) or move to the next one while its
   verification is failing.
+- **Never** pass an open blocker silently — per the seam's § Dependencies it
+  is surfaced and explicitly accepted, never ignored and never a hard refusal.
 - **Never** invent an artifact outside the canonical layout in
   `reference/pm-seam.md`, and never open the PR from this stage.
 

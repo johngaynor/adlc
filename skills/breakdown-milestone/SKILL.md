@@ -60,7 +60,11 @@ call per approved issue, so no creation logic is duplicated here.
    as a set before any write. A title colliding with an existing issue in the
    checkpoint is resolved here: **adopt** that issue as the task (leave it
    untouched, skip its create) or **rename** the new one — never a
-   duplicate. Iterate until approved. This batch approval satisfies
+   duplicate. When the set's order implies real dependencies, propose the
+   chain here per [`reference/pm-seam.md`](../../reference/pm-seam.md)
+   § Dependencies — each issue blocked by its predecessor; ordered does not
+   always mean dependent, so the chain is offered with the set, never
+   assumed. Iterate until approved. This batch approval satisfies
    `/adlc:issue`'s own approval gate for every draft in the set — the
    threaded drafts arrive pre-approved, so the delegated runs re-prompt only
    if something changes mid-flight.
@@ -70,7 +74,10 @@ call per approved issue, so no creation logic is duplicated here.
    from this stage — creation is `/adlc:issue`'s surface in both its modes,
    Linear (`status` stays the seam's `Backlog` default) and no-PM
    (`.ai/product/issues/<kebab-slug>.md`); each delegated run's URL or path
-   report rides back into this stage's report.
+   report rides back into this stage's report. When the approved set includes
+   the dependency chain, call `linkDependency(predecessor, successor)` per
+   `reference/pm-seam.md` after each create, so every issue lands linked to
+   the one before it (Linear path only — the no-PM drafts carry no relations).
 6. **Verify by read-back.** With Linear configured, re-read the checkpoint's
    issue list (`findTasks(project + milestone)` again) and diff it against
    the approved set: every approved issue present, attached to the project
@@ -95,6 +102,8 @@ call per approved issue, so no creation logic is duplicated here.
   rename).
 - **Never** call `createTask` directly — every create goes through
   `/adlc:issue` with the approved draft threaded.
+- **Never** chain a dependency the user didn't approve — the chain is part of
+  the step 4 approval, per the seam's § Dependencies.
 - **Ask First** before deriving issues beyond what the exit criteria and PRD
   state.
 

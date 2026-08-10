@@ -27,6 +27,10 @@ checklist on the same issue — the third stage of the ADLC lifecycle
    first — never draft a plan against an unspecified task. If the spec's
    `Risks & unknowns` block lists an unresolved blocker, surface it — blockers
    are resolved or explicitly accepted by the user before planning proceeds.
+   Likewise call `readRelations(taskRef)` per
+   [`reference/pm-seam.md`](../../reference/pm-seam.md) § Dependencies: when
+   the task has open blockers, name them and get the user's explicit go-ahead
+   before planning proceeds — warn and confirm, never hard-block.
 3. **Break the work into phases.** Split `# Specification` into ordered,
    independently-committable phases. Each phase should be small enough to verify and
    commit on its own, and named clearly enough that its text can double as a
@@ -70,6 +74,8 @@ checklist on the same issue — the third stage of the ADLC lifecycle
   reshaping the spec.
 - **Never** invent an artifact outside the canonical layout in
   `reference/pm-seam.md`.
+- **Never** pass an open blocker silently — per the seam's § Dependencies it
+  is surfaced and explicitly accepted, never ignored and never a hard refusal.
 - **Never** let coding start on an unapproved plan — approval arrives through
   the bridge (**Move to execute**, or an explicit Run-to-PR horizon per the
   bridge's Boundaries), never by assumption.
