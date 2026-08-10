@@ -37,10 +37,8 @@ The one member already in use is `product/`: the planning-layer skills write
 configured. That path is unchanged under this contract — it is the root
 scope's `product/` member.
 
-**TBD(ai-members):** each member's filename is fixed by the tree above; its
-internal shape is pinned in a per-member section of this contract, pending.
-Until a member's section lands, its filename reserves the slot and its
-one-line purpose above is its whole definition.
+Each member's internal shape is pinned in [Members](#members) — one section
+per member, and no skill or template redefines a shape this contract pins.
 
 ## Scope model
 
@@ -113,3 +111,32 @@ session, so lessons don't accumulate and teammates' agents relearn the same
 corrections. A consuming repo that wants a private scratch area may ignore a
 path inside a scope via `.gitignore`, but the scope itself, and every member
 this contract defines, belongs in version control.
+
+## Members
+
+One section per member. All members are optional (see
+[Directory tree](#directory-tree)); each is small on purpose — a member earns
+depth by being used, not by being specified. At a glance:
+
+- **`context.md`** — orientation: what an agent should know on entering the
+  scope.
+- **`autonomy.md`** — scope-local boundaries: how independently agents may
+  act here.
+- **`validation.md`** — the commands that prove a change inside this scope.
+- **`lessons.md`** — the scope's lessons loop, same ladder as the root file.
+- **`skills/`** — repo-authored skills that apply inside this scope.
+- **`qa/`** — QA scenarios describing behavior this scope must keep.
+- **`product/`** — product state as files, for repos without a PM configured.
+
+### product/
+
+Product state lives in three tiers mirroring the PM hierarchy —
+`initiatives/`, `projects/`, `milestones/` — plus `issues/`, each holding
+`<kebab-slug>.md` files. Today this member exists only at the root scope,
+written by the planning-layer skills as their no-PM fallback, and each file's
+shape is its tier's template (`skills/<tier>/template.md`).
+
+**TBD(ai-product):** the three-tier structure and its alignment with the
+no-PM fallbacks is being defined by the extensibility project's
+".ai/product/ hierarchy structured" milestone. Until it lands, the paths
+above and the tier templates are the whole contract for this member.
