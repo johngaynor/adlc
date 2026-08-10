@@ -29,13 +29,11 @@ live at a scope's top level:
     ├── lessons.md      # scope-local lessons, same ladder as the root file
     ├── skills/         # repo-authored skills scoped here
     ├── qa/             # QA scenarios for this scope's behavior
-    └── product/        # product state as files (initiatives/projects/milestones/issues)
+    └── product/        # product state as files — root scope only
 ```
 
-The one member already in use is `product/`: the planning-layer skills write
-`.ai/product/<tier>s/<kebab-slug>.md` stubs at the repo root when no PM is
-configured. That path is unchanged under this contract — it is the root
-scope's `product/` member.
+`product/` is the one member that does not nest: product state is repo-wide,
+so it may appear only in the root scope's `.ai/`.
 
 Each member's internal shape is pinned in [Members](#members) — one section
 per member, and no skill or template redefines a shape this contract pins.
