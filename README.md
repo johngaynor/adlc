@@ -102,7 +102,8 @@ into issues filed into those phases is the next stage of that top-down flow
 > PM step and recorded in `.adlc/config.json`. Without it, `/adlc:pr`,
 > `/adlc:add-lesson`, `/adlc:initiative`, and `/adlc:project` still work
 > standalone with no PM configured, and `/adlc:brainstorm`'s above-issue shells
-> fall back to `.ai/product/` stubs.
+> fall back to `.ai/product/` stubs — the root scope's product member, per
+> [`reference/ai-framework.md`](reference/ai-framework.md).
 
 ## Skills
 
@@ -159,7 +160,9 @@ adlc/
 ├── METHODOLOGY.md           # the spine — the five ideas; every skill quotes this
 ├── CONVENTIONS.md           # how to author skills in this plugin (the contract)
 ├── reference/
-│   └── pm-seam.md           # the PM operation contract every lifecycle skill consumes
+│   ├── pm-seam.md           # the PM operation contract every lifecycle skill consumes
+│   ├── ai-framework.md      # the .ai/ scope contract — tree, members, discovery
+│   └── ai-framework-example.md  # the contract's worked example (filled scopes)
 ├── templates/               # files the skills render into a target repo
 │   ├── CLAUDE.md.template
 │   ├── lessons.md.template
