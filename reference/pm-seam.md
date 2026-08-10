@@ -74,9 +74,33 @@ never restate it:
   across sibling projects — derive it from already-attached siblings' names
   before inventing one. Projects with no initiative stay freeform.
 
+## Dependencies
+
+Issues can depend on each other: a **dependency** is a directional blocking
+relation — the *blocker* blocks the *blocked* — declared through
+`linkDependency` and read through `readRelations` (see
+[Operations](#operations)). An **open blocker** is a blocking issue whose
+status is not `Done`. Dependencies exist at the issue tier only — projects
+and milestones have no seam-level dependency construct.
+
+Three rules govern how skills use them:
+
+- **Declare, don't restate.** A dependency lives as the PM relation, never
+  duplicated as card prose — the relation is the single source of truth for
+  what a task is waiting on.
+- **Gate on open blockers.** A stage about to invest work in a task (`plan`,
+  `execute`) reads its relations first and, when open blockers exist,
+  surfaces them and gets explicit confirmation before proceeding — never a
+  hard refusal, never a silent pass. A stale relation is the user's call to
+  override here and remove in the provider's UI.
+- **Chain ordered sets.** A skill that files a set of issues in a deliberate
+  order (today `/adlc:breakdown-milestone`) offers, at its batch approval
+  gate, to chain each issue to its predecessor — ordered does not always
+  mean dependent, so the chain is proposed, never forced.
+
 ## Operations
 
-Seventeen operations make up the seam — nine at the issue tier, then eight at the
+Nineteen operations make up the seam — eleven at the issue tier, then eight at the
 planning tier (projects, milestones, and initiatives). Each is documented below with its
 signature and semantics; the concrete Linear MCP actions are tabulated under
 [Provider Mapping](#provider-mapping).
@@ -171,6 +195,23 @@ Resolves the task for the current agent without a shared pointer. Pre-code stage
 context. Code stages (`execute`, `pr`) parse the current git branch
 (`<initials>/<issue-identifier>-<slug>`), extract the issue identifier, and look up the
 issue. See [Task Identity Resolution](#task-identity-resolution).
+
+### `linkDependency(blockerRef, blockedRef)`
+
+Declares one dependency per [Dependencies](#dependencies): the issue at
+`blockerRef` blocks the issue at `blockedRef`. The relation is written in one
+canonical direction — on the blocked side — append-only and idempotent, so
+re-declaring an existing dependency never duplicates it or disturbs the
+issue's other relations. Removal has no seam operation: a stale relation is
+removed in the provider's own UI.
+
+### `readRelations(taskRef) → { blockedBy: [{taskRef, title, status}], blocks: [{taskRef, title, status}] }`
+
+Reads the issue's blocking relations in both directions, each related issue
+carrying enough state to apply the open-blocker rule: `blockedBy` entries
+whose status is not `Done` are the task's open blockers; `blocks` entries are
+the issues waiting on it — what `pr`'s post-merge poller reports as newly
+unblocked once the task closes.
 
 ### `saveProject(projectRef?, name, prdMarkdown, initiative?, summary?, targetDate?, state?, links?) → projectRef`
 
@@ -549,6 +590,8 @@ Config shape (all values verified live at init):
 | `closeTask` | set state `Done` |
 | `findTasks` | search issues |
 | `resolveCurrentTask` | parse branch → look up issue by identifier |
+| `linkDependency` | update the **blocked** issue with the blocker appended via the `blockedBy` param — append-only at the provider, so re-declares are naturally idempotent |
+| `readRelations` | get issue with `includeRelations: true`; when a relation entry omits the related issue's state, follow up with a per-relation issue read (bounded — cards carry few relations) |
 | `saveProject` | create project (team from config), or update project fields/description; initiative attach via the project's initiative fields — **never pass the update `id` parameter on create**: it accepts a project *name*, so an accidental pass turns create into a silent update |
 | `readProject` | get project with resources included (documents, links, attachments); document content on demand via get document |
 | `attachProjectDoc` | create project document |
