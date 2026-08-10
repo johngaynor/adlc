@@ -41,3 +41,44 @@ scope's `product/` member.
 internal shape is pinned in a per-member section of this contract, pending.
 Until a member's section lands, its filename reserves the slot and its
 one-line purpose above is its whole definition.
+
+## Scope model
+
+A **scope** is a directory that contains an `.ai/` directory. The scope is
+the containing directory, not `.ai/` itself: `apps/web/.ai/` makes
+`apps/web/` a scope, and everything under `apps/web/` is inside it.
+
+- **The root scope.** The repo root's `.ai/` is the root scope, covering the
+  whole repo. It is the scope `/adlc:init` scaffolds and the one the
+  planning-layer skills write `product/` stubs into. A repo with no `.ai/`
+  anywhere simply has no scopes — the framework is inert, and nothing in the
+  lifecycle requires it.
+- **Nesting by containment.** Any directory may be a scope. Scopes nest
+  exactly as their directories do — `apps/web/` inside the repo root, a
+  deeper `apps/web/legacy/` inside both. There is no registration or
+  manifest: the filesystem is the index.
+- **A scope speaks for its subtree.** A scope's members describe, constrain,
+  and accumulate knowledge about the files beneath its directory — never
+  about siblings or ancestors. Knowledge that spans scopes belongs to the
+  nearest scope that contains all of it.
+
+## Discovery & precedence
+
+Discovery is a filesystem walk, not configuration:
+
+1. Start from the file or directory being worked on.
+2. Walk up toward the repo root, collecting every `.ai/` passed.
+3. Every collected scope applies, innermost first.
+
+Precedence is **additive layering**: an inner scope refines the outer ones
+rather than replacing them. Where scopes are silent on each other's content,
+their members simply accumulate — an agent working in `apps/web/` honors both
+`apps/web/.ai/` and the root scope. Where they genuinely conflict — the same
+question answered differently — **the nearest scope wins**, because the
+author closest to the code holds the most specific truth. An outer scope's
+member is never consulted *instead of* a nearer one, only *in addition to*
+it.
+
+Work that spans multiple sibling scopes (a cross-cutting refactor touching
+`apps/web/` and `apps/api/`) honors each scope for the files inside it, plus
+their common ancestors for the whole.
