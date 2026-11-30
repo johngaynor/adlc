@@ -35,10 +35,8 @@ live at a scope's top level:
 `product/` is the one member that does not nest: product state is repo-wide,
 so it may appear only in the root scope's `.ai/`.
 
-**TBD(ai-members):** each member's filename is fixed by the tree above; its
-internal shape is pinned in a per-member section of this contract, pending.
-Until a member's section lands, its filename reserves the slot and its
-one-line purpose above is its whole definition.
+Each member's internal shape is pinned in [Members](#members) — one section
+per member, and no skill or template redefines a shape this contract pins.
 
 ## Scope model
 
@@ -111,3 +109,141 @@ session, so lessons don't accumulate and teammates' agents relearn the same
 corrections. A consuming repo that wants a private scratch area may ignore a
 path inside a scope via `.gitignore`, but the scope itself, and every member
 this contract defines, belongs in version control.
+
+## Members
+
+One section per member. All members are optional (see
+[Directory tree](#directory-tree)); each is small on purpose — a member earns
+depth by being used, not by being specified. At a glance:
+
+- **`context.md`** — orientation: what an agent should know on entering the
+  scope.
+- **`autonomy.md`** — scope-local boundaries: how independently agents may
+  act here.
+- **`validation.md`** — the commands that prove a change inside this scope.
+- **`lessons.md`** — the scope's lessons loop, same ladder as the root file.
+- **`skills/`** — repo-authored skills that apply inside this scope.
+- **`qa/`** — QA scenarios describing behavior this scope must keep.
+- **`product/`** — product state as files, for repos without a PM configured
+  (root scope only).
+
+### context.md
+
+Orientation for agents entering the scope: what this area is, how it hangs
+together, and the local vocabulary — the knowledge a teammate would give in a
+five-minute tour, not rules (rules are `CLAUDE.md`'s, see
+[Scopes and CLAUDE.md](#scopes-and-claudemd)) and not API docs the code
+already states.
+
+```markdown
+# <area name> — Context
+
+<2–4 sentences: what this area is and does, and how its main pieces relate.>
+
+## Landmarks
+
+- `<path>` — <why an agent would go there>
+
+## Vocabulary
+
+- **<term>** — <what it means here, where that isn't obvious>
+```
+
+Every section is optional except the H1 and its preamble. A `context.md`
+that outgrows a screenful is describing more than one area — split the
+scope.
+
+### autonomy.md
+
+Scope-local boundaries on agent independence, in the same three labels the
+root harness uses. Per [Scopes and CLAUDE.md](#scopes-and-claudemd) it can
+only narrow — tighter Ask First, additional Never; a line that grants what
+the harness forbids is invalid:
+
+```markdown
+# <area name> — Autonomy
+
+## Always
+
+- <what agents do here without being asked>
+
+## Ask First
+
+- <what needs a human decision in this scope>
+
+## Never
+
+- <what is off-limits in this scope>
+```
+
+A label with nothing to add is omitted — unlike the lifecycle's card
+artifacts, an autonomy file states only its deltas.
+
+### validation.md
+
+The commands that prove a change inside this scope, smallest first — the
+scope-local answer to the root `CLAUDE.md`'s Validation Commands. Agents run
+the smallest set that covers what they touched; an outer scope's commands
+still apply to files it also covers (additive layering, per
+[Discovery & precedence](#discovery--precedence)):
+
+````markdown
+# <area name> — Validation
+
+```bash
+<command>        # <what it proves, and when it's the right size>
+```
+````
+
+### lessons.md
+
+The scope's lessons loop. The file shape and entry format are pinned by
+[`templates/lessons.md.template`](../templates/lessons.md.template) — the
+same header and Context / Problem / Rule / Applies-to entry structure,
+verbatim; this contract adds only the scoping rule: an entry lands in the
+nearest scope that contains everything its **Applies to** names. The root
+`.claude/lessons.md` that `/adlc:init` scaffolds is the repo-wide ladder
+described in the root `CLAUDE.md`; a scope's `lessons.md` is the same ladder
+running closer to the code.
+
+### skills/
+
+Repo-authored skills that apply inside this scope — the canonical home for a
+repo's own skills is `<scope>/.ai/skills/`, and the root scope's
+`.ai/skills/` is where repo-wide skills live. One skill per directory,
+`<skill-name>/SKILL.md`, in the open agent-skills format pinned by
+[`templates/skill.md.template`](../templates/skill.md.template) (kebab-case
+`name` matching the directory, trigger-style `description`). Harness
+discovery (for Claude Code, the `.claude/skills` symlink described in
+[`templates/project-skills-README.md.template`](../templates/project-skills-README.md.template))
+points at the root scope's `skills/`; how skills in nested scopes surface to
+a harness is wiring that lands with the lifecycle-skills milestone, not
+here.
+
+### qa/
+
+QA scenarios describing behavior this scope must keep — plain-language
+checks an agent can run against the scope's code, one scenario per file
+(`<kebab-slug>.md`). Deliberately minimal until real usage hardens it:
+
+```markdown
+# <scenario name>
+
+**Given** <the starting state>
+**When** <the action>
+**Then** <the observable outcome that must hold>
+```
+
+### product/
+
+Product state lives in three tiers mirroring the PM hierarchy —
+`initiatives/`, `projects/`, `milestones/` — plus `issues/`, each holding
+`<kebab-slug>.md` files. Per [Directory tree](#directory-tree) this member
+lives only in the root scope; the planning-layer skills write it as their
+no-PM fallback, and each file's shape is its tier's template
+(`skills/<tier>/template.md`).
+
+**TBD(ai-product):** the three-tier structure and its alignment with the
+no-PM fallbacks is being defined by the extensibility project's
+".ai/product/ hierarchy structured" milestone. Until it lands, the paths
+above and the tier templates are the whole contract for this member.
